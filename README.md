@@ -420,9 +420,7 @@ Ethical-use statement: this project follows the hackathon's ethical-use rules. F
 
 # 9. Video Pitch Presentation Link
 
-**[ PLACEHOLDER: paste the unlisted YouTube URL here before submission ]**
-
-Length limit: 5:00. Visibility must be *Unlisted*, not private.
+**[ https://youtu.be/-xJCmiTeIAw ]**
 
 ---
 
