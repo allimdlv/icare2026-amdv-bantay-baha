@@ -6,6 +6,8 @@
 
 **ICARE 2026 Policy Hackathon, Professional Track.** Theme: *Debugging the Bureaucracy: Decision Support Systems for Enhancing Public Sector Accountability.*
 
+**Install first if `node -v` or `git --version` is not recognized:** Node.js LTS from https://nodejs.org and Git from https://git-scm.com, then close PowerShell and open a new window so it sees them.
+
 **Run it (Windows PowerShell; needs Node.js 20 or newer, and internet once for `npm install`):**
 
 ```powershell
@@ -350,7 +352,7 @@ Status reflects the COMPASS portal and API documentation as observed in December
 
 # 7. Setup and Installation Guide
 
-Commands are for **Windows PowerShell**. Requirements: Node.js 20 or newer and Git. No database and no API keys.
+Commands are for **Windows PowerShell**. Requirements: Node.js 20 or newer (LTS from https://nodejs.org) and Git (https://git-scm.com). After installing either, close PowerShell and open a new window. No database and no API keys.
 
 ## 7.1 Run the dashboard
 

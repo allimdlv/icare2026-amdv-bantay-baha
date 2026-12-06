@@ -2,6 +2,8 @@
 
 The dashboard needs only Node.js 20 or newer (tested on Node 22) and works with no internet once installed. At runtime it calls no external service: no CDN, map tiles, remote fonts or analytics. The only request it makes is for its own data file (`/data/projects.json`) from the local server on your machine.
 
+**Install first if `node -v` or `git --version` is not recognized:** Node.js LTS from https://nodejs.org and Git from https://git-scm.com, then close PowerShell and open a new window so it sees them.
+
 ```powershell
 node -v                      # should print v20 or higher
 git clone https://github.com/allimdlv/icare2026-amdv-bantay-baha.git
