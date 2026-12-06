@@ -1,0 +1,43 @@
+{
+ "rules": {
+  "flag_C_unspent": {
+   "column": "exec_rate",
+   "direction": "low",
+   "threshold": 0.4445
+  },
+  "flag_A_registry": {
+   "column": "registry_gap",
+   "direction": "high",
+   "threshold": 0.20732450290469517
+  },
+  "flag_B_concentration": {
+   "column": "hhi",
+   "direction": "high",
+   "threshold": 1175.0292089580419
+  }
+ },
+ "window": {
+  "pillar_A": "completed contracts FY2022-24",
+  "pillar_B": "awarded/ongoing FY2021-25",
+  "pillar_C": "FY2021-25"
+ },
+ "minimums": ">=15 completed flood contracts, >=20 contracts, >=3 LGUs",
+ "note": "review-priority flags, not findings of wrongdoing",
+ "trend": {
+  "series": "LDRRMF spend rate (spent / appropriated), province x fiscal year",
+  "baseline_years": [
+   2022,
+   2023
+  ],
+  "recent_years": [
+   2024,
+   2025
+  ],
+  "threshold_pp": 10,
+  "context_year": 2021,
+  "structural_break": 2022,
+  "rule": "improving if the FY2024-25 average spend rate is at least 10 percentage points above the FY2022-23 average; deteriorating if at least 10 points below; otherwise no clear change",
+  "why_10": "the median year-to-year swing in a province spend rate is about 8 points, so smaller changes are within normal noise",
+  "note": "direction of travel from five annual observations, not a forecast. No trend is computed for the registry gap because registry coverage lags in recent years."
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "registry_creation_date": "2025-08-04",
+ "registry_rows": 9855,
+ "registry_creation_dates_distinct": 1,
+ "contracts_status_date_per_dictionary": "2025-11-29",
+ "completion_date_missing_share": 0.0,
+ "national_all_flood_control": {
+  "fy2022_24": {
+   "completed_contracts": 10934,
+   "completed_value_php": 633570762715.35,
+   "missing_contracts": 1894,
+   "missing_value_php": 120987823457.28,
+   "coverage": 0.8090381839295239,
+   "missing_contracts_completed_after_snapshot": 26,
+   "missing_value_completed_after_snapshot_php": 1797887680.3900003,
+   "share_of_value_completed_after_snapshot": 0.002837706198254217
+  },
+  "fy2025": {
+   "completed_contracts": 436,
+   "completed_value_php": 18830161134.679996,
+   "missing_contracts": 401,
+   "missing_value_php": 17379528171.010002,
+   "coverage": 0.07703773500898682,
+   "missing_contracts_completed_after_snapshot": 130,
+   "missing_value_completed_after_snapshot_php": 6031842777.51,
+   "share_of_value_completed_after_snapshot": 0.32032879242870627
+  },
+  "fy2025_completed_on_or_before_snapshot": {
+   "contracts": 306,
+   "coverage": 0.11334559144305956
+  }
+ },
+ "national_excl_regional_city_cluster": {
+  "fy2022_24": {
+   "completed_contracts": 8334,
+   "completed_value_php": 440504807518.77,
+   "missing_contracts": 1393,
+   "missing_value_php": 77726968918.29001,
+   "coverage": 0.8235502369290758,
+   "missing_contracts_completed_after_snapshot": 21,
+   "missing_value_completed_after_snapshot_php": 1521801387.1000004,
+   "share_of_value_completed_after_snapshot": 0.0034546760015443326
+  },
+  "fy2025": {
+   "completed_contracts": 380,
+   "completed_value_php": 15646377600.39,
+   "missing_contracts": 355,
+   "missing_value_php": 14818484815.960001,
+   "coverage": 0.05291274476268323,
+   "missing_contracts_completed_after_snapshot": 116,
+   "missing_value_completed_after_snapshot_php": 5105855159.809999,
+   "share_of_value_completed_after_snapshot": 0.32632825886055133
+  },
+  "fy2025_completed_on_or_before_snapshot": {
+   "contracts": 264,
+   "coverage": 0.07854380929380617
+  }
+ },
+ "scored_73_provinces": {
+  "fy2022_24": {
+   "completed_contracts": 8268,
+   "completed_value_php": 437579613455.38,
+   "missing_contracts": 1387,
+   "missing_value_php": 77440381981.72,
+   "coverage": 0.8230256172809189,
+   "missing_contracts_completed_after_snapshot": 20,
+   "missing_value_completed_after_snapshot_php": 1477703487.1000001,
+   "share_of_value_completed_after_snapshot": 0.0033769934468180648
+  },
+  "fy2025": {
+   "completed_contracts": 367,
+   "completed_value_php": 15300616756.310001,
+   "missing_contracts": 342,
+   "missing_value_php": 14472723971.880001,
+   "coverage": 0.054108458346202,
+   "missing_contracts_completed_after_snapshot": 107,
+   "missing_value_completed_after_snapshot_php": 4874047527.449999,
+   "share_of_value_completed_after_snapshot": 0.3185523567499286
+  },
+  "fy2025_completed_on_or_before_snapshot": {
+   "contracts": 260,
+   "coverage": 0.07940222390107494
+  }
+ }
+}
