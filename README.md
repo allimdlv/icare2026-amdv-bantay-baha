@@ -30,7 +30,7 @@ Bantay-Baha is an offline decision support system (DSS) that triages 73 Philippi
 
 The dashboard also includes a map of 20,577 flood-control contracts (FY2021-25), plotted from the DPWH contracts file, and an English and Filipino toggle. The map covers every location with valid coordinates, while the flags score only the 73 provinces that meet the minimum sample rules.
 
-A standalone, executive-ready write-up following the ICARE Policy Note template is in [`POLICY_NOTE.md`](policy_note/POLICY_NOTE.md) (also as `POLICY_NOTE.docx`), with numbered, captioned figures in `policy_note/figures/`. This README is the authoritative submission text; if the two ever differ, this README wins.
+A four-page, executive-ready Policy Note following the ICARE template is in [`POLICY_NOTE.md`](policy_note/POLICY_NOTE.md) (also as `POLICY_NOTE.docx`), with numbered, captioned figures in `policy_note/figures/`. The note condenses the seven recommendations in section 6.3 into five: its R5 combines R5 and R6 here, and the COMPASS point (R7 here) sits inside its R1. This README is the authoritative submission text; if the two ever differ, this README wins.
 
 **The two findings that lead the story** (73 scored provinces; all figures computed from the official ICARE dataset):
 
