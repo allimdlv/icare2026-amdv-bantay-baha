@@ -30,7 +30,7 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
       </nav>
 
       <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-10">
-        <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">{tr(lang, "thesis")}</h1>
+        <h1 className="text-3xl font-bold leading-tight tracking-tight">{tr(lang, "thesis")}</h1>
         <p className="mt-3 max-w-3xl text-sm text-slate-400">{tr(lang, "hero_for")}</p>
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">

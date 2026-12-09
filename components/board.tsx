@@ -239,7 +239,7 @@ export function Drilldown({ p, lang, onClose }: { p: Province; lang: Lang; onClo
             ["Reading", "Concentration can reflect a thin local supplier market. It is context for review, not evidence of anything improper."],
           ]}
         />
-        <Oversight lang={lang} />
+        <More label={tr(lang, "ov_title")}><Oversight lang={lang} /></More>
         <More label={tr(lang, "tr_title")}><Trend p={p} lang={lang} /></More>
       </CardContent>
     </Card>

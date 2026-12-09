@@ -2,8 +2,8 @@ export type Lang = "en" | "fil";
 
 const dict = {
   hero_for: {
-    en: "Built for COA, DILG and DPWH reviewers deciding where to look first. A person decides; the tool only points.",
-    fil: "Para sa mga tagasuri ng COA, DILG at DPWH na nagpapasya kung saan unang titingin. Tao ang nagpapasya; nagtuturo lamang ang tool.",
+    en: "Built for COA, DILG and DPWH reviewers deciding where to look first.",
+    fil: "Para sa mga tagasuri ng COA, DILG at DPWH na nagpapasya kung saan unang titingin.",
   },
   nav_review: { en: "Review list", fil: "Listahan ng susuriin" },
   tri_for: { en: "For COA, DILG and DPWH reviewers deciding where to look first", fil: "Para sa mga tagasuri ng COA, DILG at DPWH na nagpapasya kung saan unang titingin" },
@@ -31,8 +31,8 @@ const dict = {
   nav_read: { en: "How to read this", fil: "Paano basahin" },
   tagline: { en: "Flood-Control Accountability and Readiness Monitor", fil: "Bantay sa Pondo at Proyektong Kontra-Baha" },
   thesis: {
-    en: "The state cannot be held accountable for money it does not spend, or works it does not record.",
-    fil: "Hindi natin mababantayan ang perang hindi nagagastos, o ang mga proyektong hindi naitatala.",
+    en: "Shining a light on disaster money and flood-control works.",
+    fil: "Ilaw sa pondong pang-sakuna at mga proyektong kontra-baha.",
   },
   stat1_t: { en: "Disaster money appropriated but not reported as spent", fil: "Pondong pang-sakuna na inilaan pero hindi iniulat na nagastos" },
   stat1_s: { en: "LDRRMF, 73 provinces, FY2021-25", fil: "LDRRMF, 73 lalawigan, FY2021-25" },
