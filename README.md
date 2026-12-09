@@ -2,6 +2,8 @@
 
 # Parola: A Flood-Control Accountability and Readiness Monitor
 
+<p align="center"><img src="public/brand/parola-mark.svg" alt="Parola logo: a lighthouse casting a beam onto a marked location" width="160"></p>
+
 > *Parola* is the Filipino word for lighthouse. A lighthouse does not steer the ship; it shows where to look, and the captain decides. This tool does the same for flood-control money: it does not decide anything, it shows reviewers where to look first, and a person decides. The state cannot be held accountable for money it does not spend, or for projects it does not record.
 >
 > *Formerly Bantay-Baha, the name used for the Stage 1 submission and video. The repository address keeps the original name because it is the submitted URL.*
