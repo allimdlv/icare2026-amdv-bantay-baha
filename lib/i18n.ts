@@ -91,8 +91,8 @@ const dict = {
     fil: "Pinagmulan: opisyal na dataset ng ICARE 2026 Policy Hackathon. Mga tuldok: kontrata ng DPWH mula sa BetterGov.PH, kontra-baha at drainage, FY2021-25. Mga marka ng lalawigan: BLGF LDRRMF FY2021-25 at rehistro ng kontra-baha ng DPWH FY2022-24. Balangkas ng lupa: Natural Earth (public domain).",
   },
   qrf_note: {
-    en: "30% of the LDRRMF is the Quick Response Fund, usable only after a declared state of calamity (JMC 2013-1 Sec. 6.3), so some unspent money is by design. Flags rank provinces against each other; they do not say money is idle.",
-    fil: "Ang 30% ng LDRRMF ay ang Quick Response Fund, magagamit lamang matapos ideklara ang state of calamity (JMC 2013-1 Sek. 6.3), kaya ang ilang hindi nagastos na pondo ay sadya. Inihahambing ng mga flag ang mga lalawigan sa isa't isa; hindi nito sinasabing nakatengga ang pera.",
+    en: "30% of the LDRRMF is the Quick Response Fund, usable only after a declared state of calamity (JMC 2013-1 Sec. 6.3), so some unspent money is by design. Flags rank provinces against each other; they do not say money was wasted or unneeded.",
+    fil: "Ang 30% ng LDRRMF ay ang Quick Response Fund, magagamit lamang matapos ideklara ang state of calamity (JMC 2013-1 Sek. 6.3), kaya ang ilang hindi nagastos na pondo ay sadya. Inihahambing ng mga flag ang mga lalawigan sa isa't isa; hindi nito sinasabing nasayang o hindi kailangan ang pera.",
   },
   spent_def: {
     en: "Spent means expenditure reported to BLGF, not obligations, which this data does not show.",
