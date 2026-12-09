@@ -2,7 +2,6 @@
 import { ParolaMark } from "@/components/brand";
 
 import type { Lang } from "@/lib/i18n";
-import { totals } from "@/lib/data";
 import pkg from "@/package.json";
 
 const T = {
@@ -28,51 +27,22 @@ export function SiteFooter({ lang }: { lang: Lang }) {
     ["#glossary", lang === "en" ? "Glossary" : "Talahulugan"],
   ];
   return (
-    <footer className="bg-slate-950 text-slate-300">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <p className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-white">
-            <ParolaMark /> Parola
-          </p>
-          <p className="mt-2 text-base text-slate-200">{t("desc")}</p>
-          <p className="mt-1 text-xs text-slate-400">{t("proto")}</p>
-          <p className="mt-1 text-xs text-slate-500">Team AMDV · Allianne Matthew Dela Vega</p>
-        </div>
-
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-400">{t("about")}</p>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {links.map(([href, label]) => (
-              <li key={href}><a href={href} className="hover:text-white">{label}</a></li>
-            ))}
-          </ul>
-          <p className="mt-6 text-xs font-bold uppercase tracking-widest text-slate-400">{t("sources")}</p>
-          <ul className="mt-3 space-y-1.5 text-xs text-slate-400">
-            <li>ICARE 2026 Policy Hackathon official dataset</li>
-            <li>BLGF LGU fiscal data (LDRRMF), FY2018-25</li>
-            <li>DPWH Transparency Portal via BetterGov.PH (CC0), FY2021-25</li>
-            <li>Land outline: Made with Natural Earth (public domain)</li>
-          </ul>
-        </div>
-
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-400">{t("status")}</p>
-          <div className="mt-4 rounded-lg border border-white/10 bg-white/5 p-3 font-mono text-xs">
-            <p className="flex items-center gap-2 text-emerald-300"><span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />{t("local")}</p>
-            <p className="mt-2 text-slate-400">{totals.count} provinces · FY2021-25</p>
-            <p className="text-slate-400">{t("noext")}</p>
-            <p className="mt-2 text-slate-500">v{pkg.version} · MIT</p>
-          </div>
-        </div>
+    <footer className="border-t border-white/10 bg-slate-950 text-slate-400">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-4 py-8 text-sm">
+        <p className="flex items-center gap-2 font-bold uppercase tracking-[0.18em] text-white">
+          <ParolaMark /> Parola
+          <span className="ml-2 font-normal normal-case tracking-normal text-slate-500">Team AMDV · v{pkg.version} · MIT</span>
+        </p>
+        <nav className="flex flex-wrap gap-x-5 gap-y-2">
+          {links.map(([href, label]) => (
+            <a key={href} href={href} className="hover:text-white">{label}</a>
+          ))}
+        </nav>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl space-y-2 px-4 py-5 text-[11px] leading-relaxed text-slate-500">
+        <div className="mx-auto max-w-7xl space-y-1 px-4 py-4 text-xs leading-relaxed text-slate-500">
+          <p>{t("sources")}: ICARE 2026 official dataset (BLGF LDRRMF; DPWH via BetterGov.PH, CC0) · Land outline: Natural Earth (public domain) · {t("local")}; {t("noext").toLowerCase()}.</p>
           <p>{t("disclaimer")}</p>
-          <p>
-            Sources and wording: &quot;missing from the registry&quot; means a contract the DPWH portal lists as awarded and completed has no matching entry in the public
-            flood-control registry. It does not mean the work was not done or that money was misused. Payment status is not available in the feed. The only request
-            this app makes is for its own data file from the local server.
-          </p>
         </div>
       </div>
     </footer>
