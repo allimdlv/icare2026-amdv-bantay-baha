@@ -10,6 +10,10 @@ export function Context({ lang }: { lang: Lang }) {
   return (
     <section id="read" className="mx-auto max-w-7xl space-y-6 px-4 py-10">
       <h2 className="text-2xl font-bold tracking-tight">{tr(lang, "read_title")}</h2>
+      <section aria-label="How the flags work" className="border border-slate-300 p-4 text-sm text-slate-700">
+        <h3 className="font-semibold text-slate-900">How the flags work</h3>
+        <p className="mt-2 max-w-4xl">These cutoffs are not legal standards. Each is the worst quarter of the 73 scored provinces: registry gap 20.73% or more (completed contract value FY2022-24 missing from the registry), spend rate 44.45% or less (LDRRMF reported spent over appropriated, FY2021-25), contractor concentration HHI 1,175 or more (supporting flag only). About a quarter of provinces are flagged by construction, so a flag means worst among comparable provinces, not failed a standard. If the cutoff is loosened to the worst third, all 11 review-first provinces stay; if tightened to the worst fifth, 8 of 11 stay. A reviewing office can set its own cutoff.</p>
+      </section>
       {/* Caveats */}
       <section aria-label="Caveats" className="grid gap-4 md:grid-cols-2">
         <Card className="border-sky-300 bg-sky-50/50">
