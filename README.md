@@ -198,6 +198,33 @@ Flag A fires at a gap of 20.7% or more (the 75th percentile of the 73 provinces)
 
 All thresholds are stored in `app_data/methodology.json` and shown in the app. `n_flags` is simply the count of flags that fire (0 to 3).
 
+### 5.2.1 Why these numbers: where the cutoffs come from, and what happens if they move
+
+**Short answer.** 20.73% and 44.45% are not standards. They are the 75th and 25th percentiles of the 73 scored provinces on each indicator, computed by `pipeline/02_flood_board.py` and stored in `app_data/methodology.json`. No law or circular sets a numeric benchmark for either measure: RA 10121 Sec. 21 sets a floor for how much to set aside (5% of regular-source revenue), not for how much must be spent. So a fixed legal line was not available, and we did not invent one. A relative cutoff answers the question a reviewer with limited capacity actually has: *of these 73 provinces, which should I look at first?*
+
+**What each number means in plain terms.**
+
+| Flag | Formula | Window | Cutoff | Reads as |
+|---|---|---|---|---|
+| A. Registry gap | 1 - (completed contract value present in the registry / all completed contract value) | FY2022-24 (FY2025 excluded: registry lag, see 5.6) | 20.73% (75th percentile) | In a province at the cutoff, about one peso in five of completed flood-control value is not in the public registry. |
+| C. Spend rate | LDRRMF expenditure reported to BLGF / LDRRMF appropriation, summed over the province's LGUs | FY2021-25 | 44.45% (25th percentile) | A province at the cutoff reported spending a little under 45 centavos of each appropriated peso over five years. |
+| B. Concentration (supporting) | HHI = 10,000 x sum of squared contractor value shares | FY2021-25, awarded and ongoing contracts | 1,175 (75th percentile) | The cutoff sits just above the conventional 1,000 "moderate" line; it is a supporting flag only. |
+
+To be scored, a province needs at least 15 completed flood-control contracts, at least 20 contracts and at least 3 LGUs with LDRRMF data (5.1). These minimums stop a handful of contracts from producing an extreme percentage.
+
+**Why percentiles and not a fixed line.** (1) No statutory numeric line exists, as above. (2) The unit of use is triage: a reviewer office can look at only so many provinces, so the tool ranks and the cutoff marks where the top of the queue ends. (3) Percentiles are published and reproducible: anyone can recompute them from the committed data. (4) The cost is stated plainly: about a quarter of provinces are flagged on each rule **by construction**, even if every province were doing well. A flag means "worst among comparable provinces in this dataset", not "failed a standard". It cannot show that any province did wrong, and nothing in this project validates the flags against ground truth; the pilot is where that would be tested.
+
+**Sensitivity check (run Dec 9 on the committed `province_board.json`; all three cutoffs moved together).** Does the review list depend on choosing the quartile? We re-ran the flags at the worst fifth and the worst third and compared the provinces with two or more flags.
+
+| Cutoff | Flag C at or below | Flag A at or above | Flag B at or above | Provinces with 2+ flags | Of today's 11 review-first provinces still listed | Davao del Sur (demo case) |
+|---|---|---|---|---|---|---|
+| Worst fifth (stricter) | 42.73% | 23.13% | 1,330 | 8 | 8 of 11 | Drops out: its gap, 23.08%, falls just under 23.13% |
+| **Worst quartile (published)** | **44.45%** | **20.73%** | **1,175** | **11** | **11 of 11** | **Listed (spend rate and gap both flagged)** |
+| Worst third (looser) | 46.97% | 19.11% | 1,006 | 22 | 11 of 11 | Listed |
+
+What this shows, without smoothing it over: the list is **nested**, not random. Loosening the cutoff to a third keeps all 11 provinces and adds 11 more, so no province drops out. Tightening it to a fifth keeps 8 of the 11 (Camiguin, Ifugao, Misamis Occidental, Negros Oriental, Nueva Vizcaya, Tarlac, Zambales and Zamboanga del Sur) and loses three (Apayao, Cotabato, Davao del Sur) that sit close to the line. Those 8 are flagged at all three cutoffs and are the most stable part of the list. Davao del Sur is **a borderline case, not a robust one**: it is used in the demo because its rule lines are easy to read (26.3% against 44.45%, 23.1% against 20.73%), and the app says that every flag is a prompt for review, not a finding. The exact quartile is therefore a judgement about reviewer capacity, not a precise boundary; a pilot office with more or less capacity should set its own cutoff, and the thresholds are in one JSON file so it can. We tested only these three cutoffs on province-level values; we have not tested other windows or other scoring minimums.
+
+
 ## 5.3 LGU-level analysis: run, but deliberately not published
 
 We also ran two LGU-level rules to understand where unspent money concentrates, and report only the **aggregate counts**:
