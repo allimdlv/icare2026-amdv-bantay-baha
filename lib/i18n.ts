@@ -29,7 +29,7 @@ const dict = {
   nav_map: { en: "Map", fil: "Mapa" },
   nav_prov: { en: "Provinces", fil: "Mga Lalawigan" },
   nav_read: { en: "How to read this", fil: "Paano basahin" },
-  tagline: { en: "Disaster funds review guide", fil: "Gabay sa pagsusuri ng pondong pang-sakuna" },
+  tagline: { en: "Disaster Funds Review Guide", fil: "Gabay sa Pagsusuri ng Pondong Pang-Sakuna" },
   thesis: {
     en: "Shining a light on disaster money and flood-control works.",
     fil: "Ilaw sa pondong pang-sakuna at mga proyektong kontra-baha.",

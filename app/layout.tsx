@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Parola | Disaster funds review guide",
+  title: "Parola | Disaster Funds Review Guide",
   description: "Offline province triage board: unspent LDRRMF money and flood-control works missing from the public registry.",
 };
 

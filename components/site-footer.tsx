@@ -9,7 +9,7 @@ const T = {
   sources: { en: "Data sources", fil: "Mga pinagmulan ng datos" },
   status: { en: "System status", fil: "Katayuan ng sistema" },
   proto: { en: "Decision-support prototype for the ICARE 2026 Policy Hackathon, Professional Track.", fil: "Prototype na decision-support para sa ICARE 2026 Policy Hackathon, Professional Track." },
-  desc: { en: "Disaster funds review guide", fil: "Gabay sa pagsusuri ng pondong pang-sakuna" },
+  desc: { en: "Disaster Funds Review Guide", fil: "Gabay sa Pagsusuri ng Pondong Pang-Sakuna" },
   local: { en: "Data bundled with this app", fil: "Kasama sa app ang datos" },
   noext: { en: "Nothing sent to any external service", fil: "Walang ipinapadala sa anumang panlabas na serbisyo" },
   disclaimer: {
