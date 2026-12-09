@@ -32,7 +32,7 @@ Parola is an offline decision support system (DSS) that triages 73 Philippine pr
 | **B. Contractor concentration** | How concentrated is flood-control contract value among contractors in the province? | Herfindahl-Hirschman Index (HHI) of about 1,175 or higher, FY2021-25 |
 | **C. Unspent LDRRMF** | How much of the Local Disaster Risk Reduction and Management Fund (LDRRMF) that LGUs appropriated was reported as spent? | Spend rate of 44.4% or lower, FY2021-25 |
 
-It is built for reviewers at COA, DILG and DPWH who must decide where to look first; a person decides and the tool only points. The dashboard also includes a map of 20,577 flood-control contracts (FY2021-25), plotted from the DPWH contracts file, and an English and Filipino toggle. (The public flood-control registry lists 9,855 records from an earlier snapshot; the difference between the two is the registry-gap check, explained in 3.5.) From any province's audit trail a reviewer can open a printable one-page review case file, with a box for the province's own context (for example a declared calamity or documented carry-over); nothing typed is saved or sent. The map covers every location with valid coordinates, while the flags score only the 73 provinces that meet the minimum sample rules.
+It is built for reviewers at COA, DILG and DPWH who must decide where to look first; a person decides and the tool only points. The dashboard also includes a map of 20,577 flood-control contracts (FY2021-25), plotted from the DPWH contracts file, and an English and Filipino toggle. (The public flood-control registry lists 9,855 records from an earlier snapshot; the difference between the two is the registry-gap check, explained in 3.5.) From any province's audit trail a reviewer can open a printable one-page review case file, with a box for the province's own context (for example a declared calamity or documented carry-over); nothing typed is saved or sent. For the provinces that carry the registry-gap flag, a second page lists the completed FY2022-24 contracts the DPWH portal shows that do not appear in the registry (contract ID, work type, fiscal year and value only, under the header "Not a finding of wrongdoing"; no contractor, official, payment status or free-text title). That list exists only inside the reviewer's file, after the province is flagged; the public map and the dots stay unflagged. The map covers every location with valid coordinates, while the flags score only the 73 provinces that meet the minimum sample rules.
 
 A four-page, executive-ready Policy Note following the ICARE template is in [`POLICY_NOTE.md`](policy_note/POLICY_NOTE.md) (also as `POLICY_NOTE.docx` and, as the organisers' guidelines ask, `POLICY_NOTE.pdf`), with numbered, captioned figures in `policy_note/figures/`. The note condenses the seven recommendations in section 6.3 into six: its R5 combines R5 and R6 here, and its R6 is R7 here (the COMPASS point). Material cut from the Note for length is kept here: the Mandanas-Garcia context and statutory detail (3.3), the full comparison with existing portals and the count reconciliation (3.5), the longer caveats (5.6) and the COMPASS integration table (6.7). This README is the authoritative submission text; if the two ever differ, this README wins.
 
@@ -138,6 +138,7 @@ The DPWH Transparency Portal, BetterGov.ph's Flood Watch and flood-control dashb
 3. A map of 20,577 flood-control contracts (FY2021-25), plotted from the contracts file's coordinates. Province markers carry the number of flags.
 4. A rules and thresholds panel read from `methodology.json`.
 5. A sortable and filterable province table, and a province audit-trail panel that opens when you click a row. For each flag the panel shows the province's value, the published threshold, a TRUE or FALSE result and a bar with the threshold marked, with the peso figures behind a "Show figures" link. A "human review step" block below the rules states that the tool finds and decides nothing. The audit trail also shows the province's LDRRMF spend rate across FY2021-25 with an Improving, No clear change or Deteriorating label (see 5.7), shown beside the national rate.
+5b. A printable review case file, opened from the audit trail: rules against thresholds, a box for the province's own context, the four human-review steps, a reviewer and decision block, and, for provinces with the registry-gap flag, a second page listing the completed contracts missing from the registry.
 5a. An "Insights" tab, linked from the header, with three charts: a scatter of spend rate against registry gap for all 73 provinces with both cutoffs drawn, the distributions of the three indicators with the cutoffs marked, and the by-year spend rate and registry coverage. It shows where the cutoffs fall; it does not rank provinces.
 6. A "how to read this" section with the caveats (registry lag and scope, "unspent is not lost", the Quick Response Fund usable only after a declared calamity, spent means expenditure, no payment data).
 7. A nine-term bilingual (English and Filipino) glossary (LDRRMF, Quick Response Fund, spend rate, registry, registry gap, HHI, review-priority flag, audit trail, fiscal year), so a non-technical reader can follow every term on screen.
@@ -162,7 +163,7 @@ components/          hero, map-explorer, board, context, app, and ui/ (card, bad
 lib/                 data.ts (loads the JSON), i18n.ts (English and Filipino text), utils.ts
 app_data/            province board, methodology, registry coverage, two LDRRMF files (province and year level), province_geo
 public/data/         projects.json (map layer), province_geo.json
-pipeline/            01_ldrrmf.py, 02_flood_board.py, 03_project_map.py, 04_registry_vintage.py, 05_outline.py, requirements.txt
+pipeline/            01_ldrrmf.py, 02_flood_board.py, 03_project_map.py, 04_registry_vintage.py, 05_outline.py, 06_registry_missing.py, requirements.txt
 docs/                SETUP-WINDOWS.md, screenshots
 LICENSE.md
 ```
@@ -431,6 +432,8 @@ python 03_project_map.py C:\path\to\ICARE-2026-Policy-Hackathon ..\public\data .
 python 04_registry_vintage.py C:\path\to\ICARE-2026-Policy-Hackathon ..\app_data
 # optional: rebuild the decorative land outline from the Natural Earth file (pip install shapely first)
 python 05_outline.py C:\path\to\ne_10m_admin_1_states_provinces.geojson ..\app_data
+# the case file's list of completed contracts missing from the registry (run after 02; writes app_data/registry_missing.json)
+python 06_registry_missing.py C:\path\to\ICARE-2026-Policy-Hackathon ..\app_data
 ```
 
 Run the scripts in this order, because `02_flood_board.py` reads the output of `01_ldrrmf.py`. They overwrite the committed JSON. After regenerating, rebuild the app with `npm run build`.
