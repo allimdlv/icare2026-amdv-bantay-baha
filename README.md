@@ -465,7 +465,9 @@ Ethical-use statement: this project follows the hackathon's ethical-use rules. F
 
 # 9. Video Pitch Presentation Link
 
-https://youtu.be/0Jgn1td-Ut4
+Parola preview (finals): https://youtu.be/0Jgn1td-Ut4
+
+Stage 1 submission (as Bantay-Baha): https://youtu.be/-xJCmiTeIAw
 
 ---
 
