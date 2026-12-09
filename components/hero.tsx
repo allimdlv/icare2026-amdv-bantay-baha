@@ -5,7 +5,10 @@ import { php } from "@/lib/utils";
 import { tr, type Lang } from "@/lib/i18n";
 import { totals } from "@/lib/data";
 
-export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+export function Hero({ lang, setLang, view = "review", setView }: { lang: Lang; setLang: (l: Lang) => void; view?: "review" | "insights"; setView?: (v: "review" | "insights") => void }) {
+  const go = (id: string) => (e: React.MouseEvent) => {
+    if (view === "insights" && setView) { e.preventDefault(); setView("review"); setTimeout(() => document.getElementById(id)?.scrollIntoView(), 60); }
+  };
   const flagLabels = ["no flags", "1 flag", "2 flags", "3 flags"];
   return (
     <header className="relative overflow-hidden bg-slate-950 text-white">
@@ -14,10 +17,11 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 text-sm">
           <ParolaLockup className="text-base" />
           <div className="flex items-center gap-5 text-slate-300">
-            <a href="#triage" className="hover:text-white">{tr(lang, "nav_review")}</a>
-            <a href="#map" className="hover:text-white">{tr(lang, "nav_map")}</a>
-            <a href="#provinces" className="hover:text-white">{tr(lang, "nav_prov")}</a>
-            <a href="#read" className="hover:text-white">{tr(lang, "nav_read")}</a>
+            <a href="#triage" onClick={go("triage")} className="hover:text-white">{tr(lang, "nav_review")}</a>
+            <button type="button" onClick={() => { setView?.(view === "insights" ? "review" : "insights"); window.scrollTo({ top: 0 }); }} className={view === "insights" ? "font-semibold text-white" : "hover:text-white"}>Insights</button>
+            <a href="#map" onClick={go("map")} className="hover:text-white">{tr(lang, "nav_map")}</a>
+            <a href="#provinces" onClick={go("provinces")} className="hover:text-white">{tr(lang, "nav_prov")}</a>
+            <a href="#read" onClick={go("read")} className="hover:text-white">{tr(lang, "nav_read")}</a>
             <div className="flex overflow-hidden rounded-md border border-white/20 text-xs" role="group" aria-label="Language">
               {(["en", "fil"] as const).map((l) => (
                 <button key={l} type="button" onClick={() => setLang(l)} className={l === lang ? "bg-white px-2.5 py-1 font-semibold text-slate-900" : "px-2.5 py-1 hover:bg-white/10"}>
