@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { num, pct, php, titleCase } from "@/lib/utils";
+import missing from "@/app_data/registry_missing.json";
 import { direction, evalFlags, nationalDirection, rules, series, type Province } from "@/lib/data";
 
 const CONTEXT_OPTIONS = [
@@ -48,6 +49,7 @@ function CaseFileDialog({ p, onClose }: { p: Province; onClose: () => void }) {
   const [by, setBy] = useState("");
   const [mounted, setMounted] = useState(false);
   const f = evalFlags(p);
+  const miss = f.a ? (missing as unknown as Record<string, { completed_n: number; missing_n: number; missing_value_php: number; rows: [string, string, number, number][] }>)[p.province] : undefined;
   const pts = series(p.province);
   const d = direction(pts);
   const nat = nationalDirection();
@@ -117,6 +119,12 @@ function CaseFileDialog({ p, onClose }: { p: Province; onClose: () => void }) {
             {d ? `FY2024-25 average spend rate ${pct(d.recent, 1)} vs FY2022-23 ${pct(d.base, 1)} (${pp(d.change)}); national ${pp(nat.change)}. ${d.dir === "improving" ? "Improving" : d.dir === "deteriorating" ? "Deteriorating" : "No clear change"}. This means more or less of the fund was spent, not that it was spent well.` : "not enough years of data."}
           </p>
 
+          {miss && (
+            <p className="mt-1 text-[10px]">
+              Registry gap detail: {miss.missing_n} of {miss.completed_n} completed FY2022-24 contracts, {php(miss.missing_value_php)}, are not in the registry. Listed on the next page.
+            </p>
+          )}
+
           <h3 className="mt-3 border-b border-black text-[11px] font-semibold uppercase tracking-wide">2 · Context from the province (recorded before review)</h3>
           <p className="mt-1 text-[10px]">The province explains first, so the reviewer starts from its own account. Tick what applies and add detail.</p>
           <ul className="mt-1 grid grid-cols-1 gap-0.5 sm:grid-cols-2">
@@ -156,6 +164,26 @@ function CaseFileDialog({ p, onClose }: { p: Province; onClose: () => void }) {
             Sources: ICARE 2026 official dataset: DPWH contracts as of 29 Nov 2025 (via BetterGov.PH), flood-control registry snapshot of 4 Aug 2025, BLGF LDRRMF FY2018-25. Thresholds are the worst quartile across 73 scored provinces, so about a quarter of provinces are flagged by construction; this ranks provinces for limited review capacity and is not a standard of acceptable performance. 30% of the LDRRMF is the Quick Response Fund, usable only after a declared state of calamity (JMC 2013-1 Sec. 6.3), so some unspent money is by design; flags rank provinces against each other and do not say money was wasted or unneeded. Spent means expenditure reported to BLGF, not obligations, which this data does not show. The registry covers works DPWH implements; flood works LGUs implement themselves with the LDRRMF are outside it, and its intended scope is undocumented. Payment status is not available in the feed. No contractor or individual is named. Independent prototype; not affiliated with, or endorsed by, any government agency.
           </footer>
         </article>
+        {miss && (
+          <article id="case-annex" className="mt-4 bg-white p-8 text-[10px] leading-tight text-black shadow-xl print:mt-0 print:break-before-page print:p-0 print:shadow-none">
+            <p className="text-[10px] font-semibold uppercase tracking-widest">Parola · Review case file · {titleCase(p.province)}</p>
+            <h3 className="mt-1 text-base font-semibold">Completed FY2022-24 contracts not in the registry: {miss.missing_n} of {miss.completed_n}, {php(miss.missing_value_php)}</h3>
+            <p className="mt-1 border border-black p-1.5 text-[11px] font-semibold">Not a finding of wrongdoing: works the DPWH portal lists as completed that do not appear in the registry, whose scope is undocumented.</p>
+            <div className="mt-2 grid grid-cols-2 gap-x-6">
+              {[miss.rows.slice(0, Math.ceil(miss.rows.length / 2)), miss.rows.slice(Math.ceil(miss.rows.length / 2))].map((part, k) => (
+                <table key={k} className="h-fit w-full border-collapse text-[10px]">
+                  <thead><tr className="border-b border-black text-left"><th className="py-0.5">Contract ID</th><th>Work type</th><th>FY</th><th className="text-right">Value (PHP M)</th></tr></thead>
+                  <tbody>
+                    {part.map((r) => (
+                      <tr key={r[0]} className="border-b border-slate-300"><td className="py-0.5 tabular-nums">{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td className="text-right tabular-nums">{(r[3] / 1e6).toFixed(2)}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              ))}
+            </div>
+            <p className="mt-2 text-[9px]">Source: DPWH contracts as of 29 Nov 2025 and flood-control registry snapshot of 4 Aug 2025 (ICARE 2026 official dataset). Contract ID, work type, fiscal year and contract value only; no contractor, official or payment status is shown. Part of the FY2022-24 gap may reflect registry scope or timing.</p>
+          </article>
+        )}
       </div>
     </div>
   );
