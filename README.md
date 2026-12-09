@@ -1,6 +1,6 @@
 # 1. Project Title and Overview
 
-# Parola: A Flood-Control Accountability and Readiness Monitor
+# Parola: Disaster Funds Review Guide
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="public/brand/parola-mark.svg"><img src="public/brand/parola-mark-dark-ink.svg" alt="Parola logo: a lighthouse casting a beam onto a marked location" width="160"></picture></p>
 
