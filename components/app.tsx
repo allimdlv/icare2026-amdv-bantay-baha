@@ -15,7 +15,7 @@ export function App() {
   const [selected, setSelected] = useState<string | null>(null);
   const [highlight, setHighlight] = useState<Highlight>(null);
   return (
-    <div>
+    <div className="theme-dark min-h-screen">
       <Hero lang={lang} setLang={setLang} />
       <Triage lang={lang} onSelect={(p) => { setSelected(p); document.getElementById("map")?.scrollIntoView({ behavior: "smooth" }); }} />
       <MapExplorer lang={lang} selected={selected} onSelect={setSelected} highlight={highlight} setHighlight={setHighlight} />

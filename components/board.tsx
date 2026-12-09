@@ -232,7 +232,7 @@ export function Drilldown({ p, lang, onClose }: { p: Province; lang: Lang; onClo
             ["Reading", "Concentration can reflect a thin local supplier market. It is context for review, not evidence of anything improper."],
           ]}
         />
-        <p className="text-[11px] text-slate-500">Black tick on each bar = published threshold.</p>
+        <p className="text-xs text-slate-500">Black tick on each bar = published threshold.</p>
         <Oversight lang={lang} />
         <Trend p={p} lang={lang} />
         <p className="text-xs text-slate-500">
@@ -271,7 +271,7 @@ function Test(props: {
         <div className={cn("h-2.5 rounded", fired ? "bg-amber-500" : "bg-slate-500")} style={{ width: w(ratio) }} />
         <div className="absolute -top-1 h-4.5 w-0.5 bg-slate-900" style={{ left: w(mark), height: "1.1rem" }} title={`Threshold ${threshold}`} />
       </div>
-      <button type="button" onClick={() => setOpen(!open)} className="mt-1.5 text-[11px] font-medium text-slate-600 underline underline-offset-2 hover:text-slate-900">
+      <button type="button" onClick={() => setOpen(!open)} className="mt-1.5 text-xs font-medium text-slate-600 underline underline-offset-2 hover:text-slate-900">
         {open ? "Hide figures" : "Show figures"}
       </button>
       {open && (
@@ -313,7 +313,7 @@ function Trend({ p, lang }: { p: Province; lang: Lang }) {
   return (
     <div className="rounded-lg border border-slate-200 p-3 text-xs text-slate-700">
       <p className="font-semibold text-slate-900">{tr(lang, "tr_title")}</p>
-      <p className="mt-0.5 text-[11px] text-slate-500">{tr(lang, "tr_sub")}</p>
+      <p className="mt-0.5 text-xs text-slate-500">{tr(lang, "tr_sub")}</p>
       <div className="relative mt-3" role="img" aria-label="LDRRMF spend rate by fiscal year">
         <div className="flex items-end gap-2">
           {pts.map((x) => (
@@ -323,31 +323,31 @@ function Trend({ p, lang }: { p: Province; lang: Lang }) {
                 <div className={cn("w-full rounded", x.fy === 2021 ? "bg-slate-300" : "bg-amber-500")} style={{ height: `${Math.min(x.rate, 1) * 100}%` }} />
                 <div className="absolute left-0 right-0 border-t border-dashed border-slate-900" style={{ bottom: `${thr * 100}%` }} />
               </div>
-              <span className="text-[10px] text-slate-500">FY{String(x.fy).slice(2)}</span>
-              <span className="text-[10px] text-slate-400">{x.n} LGUs</span>
-              <span className={cn("rounded px-1 text-[9px] font-medium uppercase", x.fy === 2021 ? "bg-slate-200 text-slate-500" : trendRule.baseline_years.includes(x.fy) ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-900")}>
+              <span className="text-xs text-slate-500">FY{String(x.fy).slice(2)}</span>
+              <span className="text-xs text-slate-400">{x.n} LGUs</span>
+              <span className={cn("rounded px-1 text-xs font-medium uppercase", x.fy === 2021 ? "bg-slate-200 text-slate-500" : trendRule.baseline_years.includes(x.fy) ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-900")}>
                 {tr(lang, x.fy === 2021 ? "tr_ctx" : trendRule.baseline_years.includes(x.fy) ? "tr_base" : "tr_recent")}
               </span>
             </div>
           ))}
         </div>
       </div>
-      <p className="mt-1 text-[10px] text-slate-500">Dashed line = flag C threshold ({pct(thr, 2)}). Dashed divider = 2022 break. Bars show % of appropriation spent.</p>
+      <p className="mt-1 text-xs text-slate-500">Dashed line = flag C threshold ({pct(thr, 2)}). Dashed divider = 2022 break. Bars show % of appropriation spent.</p>
       <div className={cn("mt-2 rounded-md border px-2 py-1.5 font-medium", tone)}>{tr(lang, chip)}</div>
-      <p className="mt-1 text-[11px] font-medium text-slate-700">{tr(lang, "tr_used")}</p>
+      <p className="mt-1 text-xs font-medium text-slate-700">{tr(lang, "tr_used")}</p>
       {d && (
-        <p className="mt-1.5 font-mono text-[11px]">
+        <p className="mt-1.5 font-mono text-xs">
           FY22-23 avg {pct(d.base, 1)} → FY24-25 avg {pct(d.recent, 1)} = {pp(d.change)} (rule: ±{trendRule.threshold_pp} pp)
         </p>
       )}
-      <p className="mt-1 text-[11px] text-slate-500">All LGUs nationally, same periods: {pct(nat.base, 1)} → {pct(nat.recent, 1)} = {pp(nat.change)}.</p>
+      <p className="mt-1 text-xs text-slate-500">All LGUs nationally, same periods: {pct(nat.base, 1)} → {pct(nat.recent, 1)} = {pp(nat.change)}.</p>
       {d && (
-        <p className="mt-1.5 rounded-md bg-slate-50 px-2 py-1.5 text-[11px] text-slate-700">
+        <p className="mt-1.5 rounded-md bg-slate-50 px-2 py-1.5 text-xs text-slate-700">
           <strong>{tr(lang, "tr_rel")}: {pp(d.change - nat.change)}.</strong> {tr(lang, "tr_rel_note")}
         </p>
       )}
-      <p className="mt-2 text-[11px] text-slate-600">{tr(lang, "tr_break")}</p>
-      <p className="mt-1 text-[11px] text-slate-600">{tr(lang, "tr_caveat")}</p>
+      <p className="mt-2 text-xs text-slate-600">{tr(lang, "tr_break")}</p>
+      <p className="mt-1 text-xs text-slate-600">{tr(lang, "tr_caveat")}</p>
     </div>
   );
 }

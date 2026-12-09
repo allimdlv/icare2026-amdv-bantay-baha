@@ -21,15 +21,15 @@ const wy = (lat: number) => LAT0 - lat;
 const W_MAX = wx(127), H_MAX = wy(4.6);
 
 const YEARS = [2021, 2022, 2023, 2024, 2025];
-const YEAR_COLORS: Record<number, string> = { 2021: "#60a5fa", 2022: "#22d3ee", 2023: "#34d399", 2024: "#bef264", 2025: "#fbbf24" };
+const YEAR_COLORS: Record<number, string> = { 2021: "#1d4ed8", 2022: "#0e7490", 2023: "#15803d", 2024: "#a16207", 2025: "#c2410c" };
 const GROUPS = ["General flood works", "Drainage and pumping", "Slope and shore protection", "River works"];
-const GROUP_COLORS = ["#94a3b8", "#22d3ee", "#fbbf24", "#a78bfa"];
+const GROUP_COLORS = ["#57534e", "#0e7490", "#c2410c", "#6d28d9"];
 const TYPE_GROUP: Record<string, number> = {
   "Flood-control works": 0, Drainage: 1, Canal: 1, Culvert: 1, "Pumping station": 1,
   Seawall: 2, "Slope protection": 2, Revetment: 2, Dike: 3, "River wall": 3, Waterway: 3, Spillway: 3, Dredging: 3,
 };
 const STATUS = ["Completed", "On-going", "Terminated"];
-const FLAG_COLORS = ["#64748b", "#fbbf24", "#fb923c", "#f43f5e"];
+const FLAG_COLORS = ["#78716c", "#b45309", "#c2410c", "#be123c"];
 
 type View = { s: number; tx: number; ty: number };
 
@@ -93,11 +93,9 @@ export function MapExplorer({
     c.width = size.w * dpr; c.height = size.h * dpr;
     const ctx = c.getContext("2d")!;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const g = ctx.createLinearGradient(0, 0, 0, size.h);
-    g.addColorStop(0, "#0b1b33"); g.addColorStop(1, "#06101f");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, size.w, size.h);
+    ctx.fillStyle = "#e6e2d8"; ctx.fillRect(0, 0, size.w, size.h);
     // faint graticule every 2 degrees
-    ctx.strokeStyle = "rgba(148,163,184,0.07)"; ctx.lineWidth = 1; ctx.beginPath();
+    ctx.strokeStyle = "rgba(60,55,45,0.10)"; ctx.lineWidth = 1; ctx.beginPath();
     for (let lat = 6; lat <= 20; lat += 2) { const y = wy(lat) * view.s + view.ty; ctx.moveTo(0, y); ctx.lineTo(size.w, y); }
     for (let lon = 118; lon <= 127; lon += 2) { const x = wx(lon) * view.s + view.tx; ctx.moveTo(x, 0); ctx.lineTo(x, size.h); }
     ctx.stroke();
@@ -111,13 +109,13 @@ export function MapExplorer({
       });
       ctx.closePath();
     }
-    ctx.fillStyle = "rgba(37,68,110,0.45)"; ctx.fill();
-    ctx.strokeStyle = "rgba(147,180,220,0.45)"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = "#f4f1e9"; ctx.fill();
+    ctx.strokeStyle = "rgba(60,55,45,0.55)"; ctx.lineWidth = 1; ctx.stroke();
 
     if (data) {
       const r = Math.max(1, Math.min(2.6, view.s / 40));
       const dim = selected !== null || highlight !== null;
-      const glow = view.s < 90;
+      const glow = false;
       ctx.globalCompositeOperation = glow ? "lighter" : "source-over";
       for (let i = 0; i < xs.length; i++) {
         const yr = data.fy[i];
@@ -143,11 +141,11 @@ export function MapExplorer({
         const rad = hot ? 10 : 7.5;
         ctx.globalAlpha = faded ? 0.25 : 1;
         ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(6,16,31,0.78)"; ctx.fill();
+        ctx.fillStyle = "#f4f1e9"; ctx.fill();
         ctx.lineWidth = hot || m.p.province === selected ? 3 : 2;
-        ctx.strokeStyle = m.p.province === selected ? "#ffffff" : FLAG_COLORS[m.f.count];
+        ctx.strokeStyle = m.p.province === selected ? "#151412" : FLAG_COLORS[m.f.count];
         ctx.stroke();
-        ctx.fillStyle = "#fff"; ctx.font = "bold 10px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "#151412"; ctx.font = "bold 10px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(String(m.f.count), x, y + 0.5);
       }
       ctx.globalAlpha = 1;
@@ -256,14 +254,14 @@ export function MapExplorer({
   }, [data, provIdx]);
 
   return (
-    <section id="map" className="bg-slate-950 py-8 text-slate-100">
+    <section id="map" className="bg-[#151412] py-8 text-slate-100">
       <div className="mx-auto max-w-7xl space-y-4 px-4">
         <div>
           <h2 className="text-xl font-bold tracking-tight">{tr(lang, "fig_map")}: {tr(lang, "map_title")}</h2>
           <p className="mt-1 max-w-4xl text-sm text-slate-400">{tr(lang, "map_sub")}</p>
-          <p className="mt-1.5 max-w-5xl text-[11px] leading-snug text-cyan-200/70">{tr(lang, "src_map")}</p>
-          <p className="mt-0.5 max-w-5xl text-[11px] leading-snug text-slate-300">{tr(lang, "map_def")}</p>
-          <p className="mt-0.5 max-w-5xl text-[11px] leading-snug text-slate-500">{tr(lang, "vintage")}</p>
+          <p className="mt-1.5 max-w-5xl text-xs leading-snug text-cyan-200/70">{tr(lang, "src_map")}</p>
+          <p className="mt-0.5 max-w-5xl text-xs leading-snug text-slate-300">{tr(lang, "map_def")}</p>
+          <p className="mt-0.5 max-w-5xl text-xs leading-snug text-slate-500">{tr(lang, "vintage")}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
@@ -312,10 +310,10 @@ export function MapExplorer({
               </div>
             )}
             <div className="absolute right-3 top-3 flex flex-col gap-1">
-              <button type="button" aria-label="Zoom in" onClick={() => zoomAt(size.w / 2, size.h / 2, 1.5)} className="h-8 w-8 rounded-md bg-slate-800/90 text-lg text-white hover:bg-slate-700">+</button>
-              <button type="button" aria-label="Zoom out" onClick={() => zoomAt(size.w / 2, size.h / 2, 1 / 1.5)} className="h-8 w-8 rounded-md bg-slate-800/90 text-lg text-white hover:bg-slate-700">−</button>
+              <button type="button" aria-label="Zoom in" data-tip="Zoom in" onClick={() => zoomAt(size.w / 2, size.h / 2, 1.5)} className="h-8 w-8 rounded-md bg-slate-800/90 text-lg text-white hover:bg-slate-700">+</button>
+              <button type="button" aria-label="Zoom out" data-tip="Zoom out" onClick={() => zoomAt(size.w / 2, size.h / 2, 1 / 1.5)} className="h-8 w-8 rounded-md bg-slate-800/90 text-lg text-white hover:bg-slate-700">−</button>
             </div>
-            <div className="pointer-events-none absolute bottom-3 left-3 max-w-[70%] space-y-1 rounded-lg bg-slate-900/85 p-2.5 text-[11px] text-slate-300 ring-1 ring-slate-700">
+            <div className="pointer-events-none absolute bottom-3 left-3 max-w-[70%] space-y-1 rounded-lg bg-slate-900/85 p-2.5 text-xs text-slate-300 ring-1 ring-slate-700">
               <div className="flex flex-wrap gap-x-3 gap-y-1">
                 {colorBy === "year"
                   ? YEARS.map((y) => <span key={y} className="flex items-center gap-1"><i className="inline-block h-2 w-2" style={{ background: YEAR_COLORS[y] }} />FY{y}</span>)
@@ -337,7 +335,7 @@ export function MapExplorer({
                 <CardHeader>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{tr(lang, "project")}</p>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{tr(lang, "project")}</p>
                       <CardTitle className="text-base text-slate-900">{data.t[pick]}</CardTitle>
                       <CardDescription>{titleCase(data.d[pick])}</CardDescription>
                     </div>
@@ -352,7 +350,7 @@ export function MapExplorer({
                     <Row k={tr(lang, "value")} v={`PHP ${num(data.v[pick] * 1000)}`} />
                   </dl>
                   <p className="rounded-md bg-slate-100 p-2 text-slate-600">{tr(lang, "proj_note")}</p>
-                  <p className="text-[11px] text-slate-500">{tr(lang, "source")}</p>
+                  <p className="text-xs text-slate-500">{tr(lang, "source")}</p>
                 </CardContent>
               </Card>
             ) : sel ? (
@@ -394,8 +392,8 @@ export function MapExplorer({
                       ))}
                     </ul>
                   )}
-                  <p className="pt-1 text-[11px] text-slate-500">{tr(lang, "disclaimer")}</p>
-                  <p className="text-[11px] text-slate-500">{tr(lang, "qrf_note")}</p>
+                  <p className="pt-1 text-xs text-slate-500">{tr(lang, "disclaimer")}</p>
+                  <p className="text-xs text-slate-500">{tr(lang, "qrf_note")}</p>
                 </CardContent>
               </Card>
             )}

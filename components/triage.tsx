@@ -37,7 +37,7 @@ function Row({ p, f, lang, onSelect }: { p: Province; f: ReturnType<typeof evalF
 export function Triage({ lang, onSelect }: { lang: Lang; onSelect: (p: string) => void }) {
   return (
     <section id="triage" className="mx-auto max-w-7xl px-4 py-8">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">{tr(lang, "tri_for")}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{tr(lang, "tri_for")}</p>
       <h2 className="mt-1 text-2xl font-bold text-slate-900">{tr(lang, "tri_title")}</h2>
       <p className="mt-1 max-w-3xl text-sm text-slate-600">{tr(lang, "tri_sub")}</p>
       {groups.map((g) => (
@@ -48,7 +48,7 @@ export function Triage({ lang, onSelect }: { lang: Lang; onSelect: (p: string) =
           <ul>{g.rows.map((x) => <Row key={x.p.province} p={x.p} f={x.f} lang={lang} onSelect={onSelect} />)}</ul>
         </div>
       ))}
-      <p className="mt-3 max-w-4xl text-[11px] text-slate-500">
+      <p className="mt-3 max-w-4xl text-xs text-slate-500">
         {tr(lang, "tri_note")} <a href="#provinces" className="underline">{tr(lang, "nav_prov")}</a>
       </p>
     </section>

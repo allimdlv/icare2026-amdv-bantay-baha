@@ -27,7 +27,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
     ["#glossary", lang === "en" ? "Glossary" : "Talahulugan"],
   ];
   return (
-    <footer className="bg-slate-950 text-slate-300">
+    <footer className="bg-[#151412] text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-white">
@@ -65,7 +65,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl space-y-2 px-4 py-5 text-[11px] leading-relaxed text-slate-500">
+        <div className="mx-auto max-w-7xl space-y-2 px-4 py-5 text-xs leading-relaxed text-slate-500">
           <p>{t("disclaimer")}</p>
           <p>
             Sources and wording: &quot;missing from the registry&quot; means a contract the DPWH portal lists as awarded and completed has no matching entry in the public

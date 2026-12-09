@@ -7,9 +7,8 @@ import { totals } from "@/lib/data";
 export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const flagLabels = ["no flags", "1 flag", "2 flags", "all 3 flags"];
   return (
-    <header className="relative overflow-hidden bg-slate-950 text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(34,211,238,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(251,191,36,0.12),transparent_50%)]" />
-      <nav className="sticky top-0 z-20 border-b border-white/10 bg-slate-950/90 backdrop-blur">
+    <header className="relative overflow-hidden bg-[#151412] text-white">
+      <nav className="sticky top-0 z-20 border-b border-white/10 bg-[#151412]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 text-sm">
           <span className="flex items-center gap-2 font-bold tracking-tight">
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-cyan-400" /> Bantay-Baha
@@ -67,11 +66,11 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
 function Stat({ badge, title, sub, value }: { badge: string; title: string; sub: string; value: string }) {
   return (
     <div className="rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur">
-      <span className="rounded-md bg-amber-300/20 px-2 py-0.5 text-[11px] font-semibold text-amber-200">Lead indicator · {badge}</span>
+      <span className="rounded-md bg-amber-300/20 px-2 py-0.5 text-xs font-semibold text-amber-200">Lead indicator · {badge}</span>
       <p className="mt-3 text-sm font-semibold text-slate-100">{title}</p>
       <p className="text-xs text-slate-400">{sub}</p>
       <p className="mt-1 text-4xl font-extrabold tabular-nums text-white">{value}</p>
-      <p className="mt-1 text-[11px] text-slate-500">Source: ICARE 2026 official dataset (BLGF LDRRMF; BetterGov.PH DPWH). Sum over 73 scored provinces.</p>
+      <p className="mt-1 text-xs text-slate-500">Source: ICARE 2026 official dataset (BLGF LDRRMF; BetterGov.PH DPWH). Sum over 73 scored provinces.</p>
     </div>
   );
 }
