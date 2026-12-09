@@ -12,7 +12,7 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(34,211,238,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(251,191,36,0.12),transparent_50%)]" />
       <nav className="sticky top-0 z-20 border-b border-white/10 bg-slate-950/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 text-sm">
-          <ParolaLockup />
+          <ParolaLockup className="text-base" />
           <div className="flex items-center gap-5 text-slate-300">
             <a href="#triage" className="hover:text-white">{tr(lang, "nav_review")}</a>
             <a href="#map" className="hover:text-white">{tr(lang, "nav_map")}</a>
@@ -29,14 +29,9 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
         </div>
       </nav>
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-300">ICARE 2026 Policy Hackathon · Decision-support prototype</p>
-        <h1 className="mt-3 max-w-4xl text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
-          Parola
-          <span className="block text-xl font-semibold text-slate-300 md:text-2xl">{tr(lang, "tagline")}</span>
-        </h1>
-        <p className="mt-3 max-w-3xl text-base text-slate-200">{tr(lang, "thesis")}</p>
-        <p className="mt-2 max-w-3xl text-sm text-cyan-200">{tr(lang, "hero_for")}</p>
+      <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-10">
+        <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">{tr(lang, "thesis")}</h1>
+        <p className="mt-3 max-w-3xl text-sm text-slate-400">{tr(lang, "hero_for")}</p>
 
         <div className="mt-5 grid gap-3 md:grid-cols-2">
           <Stat badge="Pillar C" title={tr(lang, "stat1_t")} sub={tr(lang, "stat1_s")} value={php(totals.unspent)} />
@@ -46,7 +41,7 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
           {totals.byFlagCount.map((n, k) => (
             <span key={k} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-slate-200">
-              <strong className="mr-1 text-white">{n}</strong>provinces with {flagLabels[k]}
+              <strong className="mr-1 text-white">{n}</strong>{n === 1 ? "province" : "provinces"} with {flagLabels[k]}
             </span>
           ))}
           <span className="rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1.5 text-amber-100">
