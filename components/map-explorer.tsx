@@ -1,4 +1,5 @@
 "use client";
+import { More } from "@/components/ui/more";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -260,10 +261,12 @@ export function MapExplorer({
       <div className="mx-auto max-w-7xl space-y-4 px-4">
         <div>
           <h2 className="text-xl font-bold tracking-tight">{tr(lang, "fig_map")}: {tr(lang, "map_title")}</h2>
-          <p className="mt-1 max-w-4xl text-sm text-slate-400">{tr(lang, "map_sub")}</p>
-          <p className="mt-1.5 max-w-5xl text-[11px] leading-snug text-cyan-200/70">{tr(lang, "src_map")}</p>
-          <p className="mt-0.5 max-w-5xl text-[11px] leading-snug text-slate-300">{tr(lang, "map_def")}</p>
-          <p className="mt-0.5 max-w-5xl text-[11px] leading-snug text-slate-500">{tr(lang, "vintage")}</p>
+          <p className="mt-1 text-[11px] text-slate-500">Source: ICARE 2026 dataset (DPWH contracts, flood-control registry, BLGF LDRRMF) · Natural Earth outline</p>
+          <More dark label="About this map and its data dates" className="mt-1 max-w-5xl">
+            <div className="space-y-1 text-[11px] leading-snug text-slate-400">
+              <p>{tr(lang, "map_sub")}</p><p>{tr(lang, "src_map")}</p><p>{tr(lang, "map_def")}</p><p>{tr(lang, "vintage")}</p>
+            </div>
+          </More>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
@@ -394,8 +397,6 @@ export function MapExplorer({
                       ))}
                     </ul>
                   )}
-                  <p className="pt-1 text-[11px] text-slate-500">{tr(lang, "disclaimer")}</p>
-                  <p className="text-[11px] text-slate-500">{tr(lang, "qrf_note")}</p>
                 </CardContent>
               </Card>
             )}

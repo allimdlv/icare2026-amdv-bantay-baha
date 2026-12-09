@@ -1,4 +1,5 @@
 "use client";
+import { More } from "@/components/ui/more";
 
 import type { Lang } from "@/lib/i18n";
 
@@ -53,11 +54,9 @@ const TERMS: { term: string; en: string; fil: string }[] = [
 export function Glossary({ lang }: { lang: Lang }) {
   return (
     <section id="glossary" className="border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-10">
+      <div className="mx-auto max-w-7xl px-4 py-8">
         <h2 className="text-2xl font-bold tracking-tight">{lang === "en" ? "Glossary" : "Talahulugan"}</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          {lang === "en" ? "Plain-language meanings of the terms used on this board." : "Simpleng kahulugan ng mga salitang ginamit sa board na ito."}
-        </p>
+        <More label={lang === "en" ? "Show 9 terms" : "Ipakita ang 9 na termino"}>
         <dl className="mt-6 grid gap-x-8 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
           {TERMS.map((t) => (
             <div key={t.term} className="border-l-2 border-cyan-500 pl-3">
@@ -66,6 +65,7 @@ export function Glossary({ lang }: { lang: Lang }) {
             </div>
           ))}
         </dl>
+        </More>
       </div>
     </section>
   );

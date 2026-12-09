@@ -6,7 +6,7 @@ import { tr, type Lang } from "@/lib/i18n";
 import { totals } from "@/lib/data";
 
 export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
-  const flagLabels = ["no flags", "1 flag", "2 flags", "all 3 flags"];
+  const flagLabels = ["no flags", "1 flag", "2 flags", "3 flags"];
   return (
     <header className="relative overflow-hidden bg-slate-950 text-white">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(34,211,238,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(251,191,36,0.12),transparent_50%)]" />
@@ -33,24 +33,18 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
         <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">{tr(lang, "thesis")}</h1>
         <p className="mt-3 max-w-3xl text-sm text-slate-400">{tr(lang, "hero_for")}</p>
 
-        <div className="mt-5 grid gap-3 md:grid-cols-2">
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           <Stat badge="Pillar C" title={tr(lang, "stat1_t")} sub={tr(lang, "stat1_s")} value={php(totals.unspent)} />
           <Stat badge="Pillar A" title={tr(lang, "stat2_t")} sub={tr(lang, "stat2_s")} value={php(totals.missing)} />
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+        <p className="mt-6 text-sm text-slate-400">
           {totals.byFlagCount.map((n, k) => (
-            <span key={k} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-slate-200">
-              <strong className="mr-1 text-white">{n}</strong>{n === 1 ? "province" : "provinces"} with {flagLabels[k]}
-            </span>
+            <span key={k} className="mr-5 whitespace-nowrap"><strong className="tabular-nums text-white">{n}</strong> {flagLabels[k]}</span>
           ))}
-          <span className="rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1.5 text-amber-100">
-            <strong className="mr-1 text-white">{totals.both_A_C}</strong>carry both lead flags
-          </span>
-        </div>
-
-        <p className="mt-3 max-w-4xl text-xs text-slate-400">{tr(lang, "disclaimer")}</p>
-        <a href="#triage" className="mt-4 inline-block rounded-full bg-cyan-400 px-5 py-2 text-sm font-bold text-slate-950 hover:bg-cyan-300">
+          <span className="whitespace-nowrap text-amber-200"><strong className="tabular-nums">{totals.both_A_C}</strong> both lead flags</span>
+        </p>
+        <a href="#triage" className="mt-6 inline-block rounded-full bg-cyan-400 px-5 py-2 text-sm font-bold text-slate-950 hover:bg-cyan-300">
           {tr(lang, "tri_title")} ↓
         </a>
       </div>
@@ -58,14 +52,12 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
   );
 }
 
-function Stat({ badge, title, sub, value }: { badge: string; title: string; sub: string; value: string }) {
+function Stat({ title, value }: { badge: string; title: string; sub: string; value: string }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur">
-      <span className="rounded-md bg-amber-300/20 px-2 py-0.5 text-[11px] font-semibold text-amber-200">Lead indicator · {badge}</span>
-      <p className="mt-3 text-sm font-semibold text-slate-100">{title}</p>
-      <p className="text-xs text-slate-400">{sub}</p>
-      <p className="mt-1 text-4xl font-extrabold tabular-nums text-white">{value}</p>
-      <p className="mt-1 text-[11px] text-slate-500">Source: ICARE 2026 official dataset (BLGF LDRRMF; BetterGov.PH DPWH). Sum over 73 scored provinces.</p>
+    <div className="border-l border-white/15 pl-5">
+      <p className="text-sm text-slate-300">{title}</p>
+      <p className="mt-1 text-5xl font-extrabold tabular-nums text-white">{value}</p>
+      <p className="mt-1 text-[11px] text-slate-500" title="ICARE 2026 official dataset (BLGF LDRRMF; BetterGov.PH DPWH). Sum over 73 scored provinces.">Source: ICARE 2026 dataset · 73 provinces</p>
     </div>
   );
 }

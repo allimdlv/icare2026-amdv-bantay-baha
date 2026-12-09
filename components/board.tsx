@@ -1,4 +1,5 @@
 "use client";
+import { More } from "@/components/ui/more";
 
 import { useMemo, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -23,6 +24,7 @@ const FILTERS: { id: Filter; label: string }[] = [
 
 export function Board({ selected, onSelect, lang }: { selected: string | null; onSelect: (p: string | null) => void; lang: Lang }) {
   const [q, setQ] = useState("");
+  const [all, setAll] = useState(false);
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "n_flags", dir: -1 });
 
@@ -75,7 +77,7 @@ export function Board({ selected, onSelect, lang }: { selected: string | null; o
               ))}
             </div>
             <CardDescription>
-              {rows.length} of {provinces.length} provinces. Click a column to sort, click a row for its audit trail. Source: ICARE 2026 official dataset (BLGF LDRRMF FY2021-25; DPWH contracts and flood-control registry FY2022-24). Rates are shares of PHP; unspent and missing values are in PHP.
+              {rows.length} of {provinces.length} provinces · Source: ICARE 2026 dataset
             </CardDescription>
           </CardHeader>
           <CardContent className="overflow-x-auto">
@@ -92,7 +94,7 @@ export function Board({ selected, onSelect, lang }: { selected: string | null; o
                 </tr>
               </thead>
               <tbody>
-                {rows.map((p) => {
+                {(all || q ? rows : rows.slice(0, 10)).map((p) => {
                   const f = evalFlags(p);
                   return (
                     <tr
@@ -117,6 +119,11 @@ export function Board({ selected, onSelect, lang }: { selected: string | null; o
                 )}
               </tbody>
             </table>
+            {!q && rows.length > 10 && (
+              <button type="button" onClick={() => setAll(!all)} className="mt-3 text-xs text-slate-500 underline underline-offset-2 hover:text-slate-900">
+                {all ? "Show first 10" : `Show all ${rows.length} provinces`}
+              </button>
+            )}
           </CardContent>
         </Card>
 
@@ -232,12 +239,8 @@ export function Drilldown({ p, lang, onClose }: { p: Province; lang: Lang; onClo
             ["Reading", "Concentration can reflect a thin local supplier market. It is context for review, not evidence of anything improper."],
           ]}
         />
-        <p className="text-[11px] text-slate-500">Black tick on each bar = published threshold.</p>
         <Oversight lang={lang} />
-        <Trend p={p} lang={lang} />
-        <p className="text-xs text-slate-500">
-          Flags are re-derived in the browser from the thresholds in methodology.json, so what you see here is exactly what the published rule produces.
-        </p>
+        <More label={tr(lang, "tr_title")}><Trend p={p} lang={lang} /></More>
       </CardContent>
     </Card>
   );
