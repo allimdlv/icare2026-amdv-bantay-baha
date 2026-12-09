@@ -16,7 +16,7 @@
 
 ```powershell
 node -v                      # should print v20 or higher
-cd path\to\icare2026-amdv-bantay-baha
+cd path\to\icare2026-amdv-parola
 npm install                  # needs internet ONCE
 npm run build
 npm run start                # then open http://localhost:3000
