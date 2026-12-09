@@ -10,12 +10,11 @@ const SRC = "Source: ICARE 2026 dataset · 73 provinces";
 const tC = rules.flag_C_unspent.threshold;
 const tA = rules.flag_A_registry.threshold;
 
-function Fig({ n, title, line, children, note }: { n: number; title: string; line: string; children: React.ReactNode; note: string }) {
+function Fig({ title, line, children, note }: { title: string; line: string; children: React.ReactNode; note: string }) {
   return (
     <figure className="border-t border-slate-300 pt-3">
       <figcaption>
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Figure {n}</p>
-        <h3 className="mt-0.5 text-lg font-bold text-slate-900">{title}</h3>
+        <h3 className=" text-lg font-bold text-slate-900">{title}</h3>
         <p className="mt-0.5 text-sm text-slate-600">{line}</p>
       </figcaption>
       <div className="mt-4">{children}</div>
@@ -120,12 +119,12 @@ export function Insights() {
     <section id="insights" className="mx-auto max-w-7xl space-y-10 px-4 py-10">
       <h2 className="text-2xl font-bold tracking-tight text-slate-900">Insights</h2>
 
-      <Fig n={4} title="Two findings, mostly different provinces" line="Few provinces cross both cutoffs."
+      <Fig title="Two findings, mostly different provinces" line="Few provinces cross both cutoffs."
         note="Each dot is one province; hover for its name and values. Both-flags provinces are listed on hover of the legend. Cutoffs are the worst quarter of these 73 provinces, not legal standards. Parola shows separate flags and no single score.">
         <Scatter />
       </Fig>
 
-      <Fig n={5} title="Cutoffs sit inside a continuous spread" line="No natural break; about a quarter are flagged by construction."
+      <Fig title="Cutoffs sit inside a continuous spread" line="No natural break; about a quarter are flagged by construction."
         note="Counts of provinces per 10-point band. Amber bands are wholly on the flagged side of the cutoff; light amber contains it. A flag means worst among comparable provinces.">
         <div className="grid gap-8 md:grid-cols-2">
           <Hist title="LDRRMF spend rate, FY2021-25" values={spend} cut={tC} dir="below" max={1} />
@@ -133,11 +132,11 @@ export function Insights() {
         </div>
       </Fig>
 
-      <Fig n={6} title="Registry coverage drops in recent years" line="FY2025 coverage is 5%, so it is left out of the flag."
+      <Fig title="Registry coverage drops in recent years" line="FY2025 coverage is 5%, so it is left out of the flag."
         note="The registry snapshot (4 Aug 2025) is older than the contracts file (29 Nov 2025), which explains part of the FY2025 drop. Spent means expenditure reported to BLGF, not obligations. Amber bars mark the flag windows.">
         <div className="grid gap-8 md:grid-cols-2">
           <YearBars title="National LDRRMF spend rate by fiscal year" rows={nat} valueLabel="" hi="bg-amber-500" />
-          <YearBars title="Share of completed works found in the registry" rows={cov} valueLabel="" hi="bg-sky-600" />
+          <YearBars title="Share of completed works found in the registry" rows={cov} valueLabel="" hi="bg-slate-700" />
         </div>
       </Fig>
     </section>
