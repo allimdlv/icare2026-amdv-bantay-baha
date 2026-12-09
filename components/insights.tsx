@@ -51,11 +51,17 @@ function Scatter() {
             <title>{titleCase(p.province)}: spend rate {pct(p.exec_rate, 1)}, registry gap {pct(p.registry_gap, 1)}</title>
           </circle>
         ))}
+        {both.map(({ p }) => {
+          const right = p.exec_rate > 0.35;
+          return (
+            <text key={p.province} x={x(p.exec_rate) + (right ? 11 : -11)} y={y(p.registry_gap) + 4} textAnchor={right ? "start" : "end"} fontSize="12" fontWeight="600" fill="#0f172a" stroke="#fef3c7" strokeWidth="3" paintOrder="stroke">{titleCase(p.province)}</text>
+          );
+        })}
         <text x={(L + W - R) / 2} y={H - 8} textAnchor="middle" fontSize="12" fill="#334155">LDRRMF spend rate, FY2021-25 (reported spent ÷ appropriated)</text>
         <text transform={`translate(14 ${(T + H - B) / 2}) rotate(-90)`} textAnchor="middle" fontSize="12" fill="#334155">Registry gap, FY2022-24</text>
       </svg>
       <p className="mt-2 text-xs text-slate-700" title={bothSorted.map((q) => titleCase(q.p.province)).join(", ")}>
-        <span className="mr-1 inline-block h-2.5 w-2.5 bg-amber-500 align-middle" />Both flags: {both.length} provinces
+        <span className="mr-1 inline-block h-2.5 w-2.5 bg-amber-500 align-middle" />Both flags ({both.length} provinces)
       </p>
     </>
   );
