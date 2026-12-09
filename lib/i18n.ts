@@ -34,7 +34,7 @@ const dict = {
     en: "The state cannot be held accountable for money it does not spend, or works it does not record.",
     fil: "Hindi natin mababantayan ang perang hindi nagagastos, o ang mga proyektong hindi naitatala.",
   },
-  stat1_t: { en: "Disaster money appropriated but never spent", fil: "Pondong pang-sakuna na inilaan pero hindi nagastos" },
+  stat1_t: { en: "Disaster money appropriated but not reported as spent", fil: "Pondong pang-sakuna na inilaan pero hindi iniulat na nagastos" },
   stat1_s: { en: "LDRRMF, 73 provinces, FY2021-25", fil: "LDRRMF, 73 lalawigan, FY2021-25" },
   stat2_t: { en: "Completed flood-control contracts missing from the public registry", fil: "Natapos na kontrata kontra-baha na wala sa pampublikong talaan" },
   stat2_s: { en: "Listed by the DPWH portal as awarded and completed, FY2022-24", fil: "Nakalista sa DPWH portal bilang igawad at natapos, FY2022-24" },
@@ -89,6 +89,18 @@ const dict = {
   src_map: {
     en: "Source: ICARE 2026 Policy Hackathon official dataset. Dots: BetterGov.PH DPWH contracts, flood control and drainage, FY2021-25. Province markers: BLGF LDRRMF FY2021-25 and DPWH flood-control registry FY2022-24. Land outline: Natural Earth (public domain).",
     fil: "Pinagmulan: opisyal na dataset ng ICARE 2026 Policy Hackathon. Mga tuldok: kontrata ng DPWH mula sa BetterGov.PH, kontra-baha at drainage, FY2021-25. Mga marka ng lalawigan: BLGF LDRRMF FY2021-25 at rehistro ng kontra-baha ng DPWH FY2022-24. Balangkas ng lupa: Natural Earth (public domain).",
+  },
+  qrf_note: {
+    en: "30% of the LDRRMF is the Quick Response Fund, usable only after a declared state of calamity (JMC 2013-1 Sec. 6.3), so some unspent money is by design. Flags rank provinces against each other; they do not say money is idle.",
+    fil: "Ang 30% ng LDRRMF ay ang Quick Response Fund, magagamit lamang matapos ideklara ang state of calamity (JMC 2013-1 Sek. 6.3), kaya ang ilang hindi nagastos na pondo ay sadya. Inihahambing ng mga flag ang mga lalawigan sa isa't isa; hindi nito sinasabing nakatengga ang pera.",
+  },
+  spent_def: {
+    en: "Spent means expenditure reported to BLGF, not obligations, which this data does not show.",
+    fil: "Ang \"nagastos\" ay ang gastusing iniulat sa BLGF, hindi ang mga obligasyon, na hindi makikita sa datos na ito.",
+  },
+  cov_scope2: {
+    en: "Covers works DPWH implements; flood works LGUs implement themselves with the LDRRMF are outside this registry.",
+    fil: "Sakop ang mga gawaing ipinatutupad ng DPWH; ang mga gawaing pang-baha na ipinatutupad mismo ng LGU gamit ang LDRRMF ay wala sa rehistrong ito.",
   },
   cov_scope: {
     en: "The dataset does not document what the registry is meant to cover, so part of this gap may be a difference in scope rather than an omission.",

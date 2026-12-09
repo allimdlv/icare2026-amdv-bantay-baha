@@ -195,6 +195,7 @@ export function Drilldown({ p, lang, onClose }: { p: Province; lang: Lang; onClo
             ["Appropriated FY21-25", php(p.approp_php)],
             ["Spent", php(p.spent_php)],
             ["Unspent", php(p.unspent_php)],
+            ["Reading", `${tr(lang, "qrf_note")} ${tr(lang, "spent_def")}`],
             ["LGU-level context", `${pct(p.share_persistent_low, 0)} of LGUs spent under 25% in 3+ of 5 years; ${pct(p.share_below_floor, 0)} sit below the funding-floor proxy`],
           ]}
         />

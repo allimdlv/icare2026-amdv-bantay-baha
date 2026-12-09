@@ -395,6 +395,7 @@ export function MapExplorer({
                     </ul>
                   )}
                   <p className="pt-1 text-[11px] text-slate-500">{tr(lang, "disclaimer")}</p>
+                  <p className="text-[11px] text-slate-500">{tr(lang, "qrf_note")}</p>
                 </CardContent>
               </Card>
             )}
