@@ -15,6 +15,7 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-cyan-400" /> Bantay-Baha
           </span>
           <div className="flex items-center gap-5 text-slate-300">
+            <a href="#triage" className="hover:text-white">{tr(lang, "nav_review")}</a>
             <a href="#map" className="hover:text-white">{tr(lang, "nav_map")}</a>
             <a href="#provinces" className="hover:text-white">{tr(lang, "nav_prov")}</a>
             <a href="#read" className="hover:text-white">{tr(lang, "nav_read")}</a>
@@ -36,6 +37,7 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
           <span className="block text-xl font-semibold text-slate-300 md:text-2xl">{tr(lang, "tagline")}</span>
         </h1>
         <p className="mt-3 max-w-3xl text-base text-slate-200">{tr(lang, "thesis")}</p>
+        <p className="mt-2 max-w-3xl text-sm text-cyan-200">{tr(lang, "hero_for")}</p>
 
         <div className="mt-5 grid gap-3 md:grid-cols-2">
           <Stat badge="Pillar C" title={tr(lang, "stat1_t")} sub={tr(lang, "stat1_s")} value={php(totals.unspent)} />
@@ -54,8 +56,8 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
         </div>
 
         <p className="mt-3 max-w-4xl text-xs text-slate-400">{tr(lang, "disclaimer")}</p>
-        <a href="#map" className="mt-4 inline-block rounded-full bg-cyan-400 px-5 py-2 text-sm font-bold text-slate-950 hover:bg-cyan-300">
-          {tr(lang, "nav_map")} ↓
+        <a href="#triage" className="mt-4 inline-block rounded-full bg-cyan-400 px-5 py-2 text-sm font-bold text-slate-950 hover:bg-cyan-300">
+          {tr(lang, "tri_title")} ↓
         </a>
       </div>
     </header>

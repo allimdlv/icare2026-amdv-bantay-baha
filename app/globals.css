@@ -5,3 +5,11 @@
 :root { color-scheme: light; }
 html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; }
 body { @apply bg-slate-50 text-slate-900 antialiased; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff !important; }
+  body > *:not(#case-root) { display: none !important; }
+  #case-root { position: static !important; overflow: visible !important; background: #fff !important; padding: 0 !important; }
+  .no-print { display: none !important; }
+}

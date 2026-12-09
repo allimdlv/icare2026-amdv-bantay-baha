@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { CaseFileButton } from "@/components/case-file";
 import { cn, num, pct, php, titleCase } from "@/lib/utils";
 import { tr, type Lang } from "@/lib/i18n";
 import { direction, evalFlags, nationalDirection, provinces, rules, series, trendRule, type Province } from "@/lib/data";
@@ -173,7 +174,10 @@ export function Drilldown({ p, lang, onClose }: { p: Province; lang: Lang; onClo
               {f.count} of 3 review-priority indicators fired · {num(p.n_lgu)} LGUs in LDRRMF data
             </CardDescription>
           </div>
-          <Button onClick={onClose} aria-label="Close audit trail">Close</Button>
+          <div className="flex shrink-0 items-start gap-2">
+            <CaseFileButton p={p} />
+            <Button onClick={onClose} aria-label="Close audit trail">Close</Button>
+          </div>
         </div>
       </CardHeader>
       <CardContent className="space-y-3">
@@ -191,6 +195,7 @@ export function Drilldown({ p, lang, onClose }: { p: Province; lang: Lang; onClo
             ["Appropriated FY21-25", php(p.approp_php)],
             ["Spent", php(p.spent_php)],
             ["Unspent", php(p.unspent_php)],
+            ["Reading", `${tr(lang, "qrf_note")} ${tr(lang, "spent_def")}`],
             ["LGU-level context", `${pct(p.share_persistent_low, 0)} of LGUs spent under 25% in 3+ of 5 years; ${pct(p.share_below_floor, 0)} sit below the funding-floor proxy`],
           ]}
         />

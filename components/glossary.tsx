@@ -10,12 +10,12 @@ const TERMS: { term: string; en: string; fil: string }[] = [
   },
   {
     term: "Quick Response Fund (QRF)",
-    en: "The part of the LDRRMF kept for immediate relief after a disaster. A low spend rate can simply mean no disaster happened.",
-    fil: "Bahagi ng LDRRMF na nakalaan para sa agarang tulong pagkatapos ng sakuna. Ang mababang gastos ay maaaring nangangahulugang walang sakuna.",
+    en: "30% of the LDRRMF, kept for immediate relief and usable only after a declared state of calamity. A low spend rate can simply mean no calamity was declared.",
+    fil: "30% ng LDRRMF na nakalaan para sa agarang tulong at magagamit lamang matapos ideklara ang state of calamity. Ang mababang gastos ay maaaring nangangahulugang walang idineklarang calamity.",
   },
   {
     term: "Spend rate",
-    en: "Money spent divided by money appropriated, shown as a percentage. Flag C fires at or below the published threshold.",
+    en: "Expenditure reported to BLGF (not obligations) divided by money appropriated, shown as a percentage. Flag C fires at or below the published threshold.",
     fil: "Perang nagastos hinati sa perang inilaan, ipinapakita bilang porsyento. Lumilitaw ang Flag C kapag nasa o mas mababa sa nakalathalang hangganan.",
   },
   {

@@ -37,7 +37,7 @@ export function Context({ lang }: { lang: Lang }) {
               Coverage is 90% in FY2022, 89% in FY2023 and 70% in FY2024, but only 5% in FY2025. The FY2025 gap reflects registry lag, not a failure by
               any province, so FY2025 (and the incomplete FY2021) are left out of the flag.
             </p>
-            <p className="mt-2 text-xs font-medium text-slate-700">{tr(lang, "cov_scope")}</p>
+            <p className="mt-2 text-xs font-medium text-slate-700">{tr(lang, "cov_scope")} {tr(lang, "cov_scope2")}</p>
           </CardContent>
         </Card>
         <Card className="border-sky-300 bg-sky-50/50">
@@ -50,6 +50,7 @@ export function Context({ lang }: { lang: Lang }) {
               The ICARE data contains no typhoon, flood or damage records. Unspent Quick Response Fund (QRF) money therefore cannot be
               distinguished from a province that simply had no disaster that year. A low spend rate is a reason to ask why, not an answer.
             </p>
+            <p className="mt-2">{tr(lang, "qrf_note")} {tr(lang, "spent_def")}</p>
             <p className="mt-2">
               Province scope: {totals.count} provinces. NCR, independent cities and regional offices are excluded. A province needs at least{" "}
               {meta.minimums.replace(/^>=/, "")} to be scored.
@@ -62,7 +63,7 @@ export function Context({ lang }: { lang: Lang }) {
       <Card>
         <CardHeader>
           <CardTitle>Figure 3: National LDRRMF spend rate by fiscal year (% of appropriation spent)</CardTitle>
-          <CardDescription>Spent divided by appropriated (%), all LGUs in the dataset, FY2018-25. Flag window FY2021-25 highlighted. Source: ICARE 2026 official dataset, BLGF LDRRMF.</CardDescription>
+          <CardDescription>Spent divided by appropriated (%), all LGUs in the dataset, FY2018-25. Flag window FY2021-25 highlighted. Source: ICARE 2026 official dataset, BLGF LDRRMF. {tr(lang, "spent_def")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-end gap-3" role="img" aria-label="LDRRMF spend rate by fiscal year">
