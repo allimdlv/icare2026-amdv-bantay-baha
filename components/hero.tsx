@@ -29,24 +29,26 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
         </div>
       </nav>
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-10">
+      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-12">
         <h1 className="text-3xl font-bold leading-tight tracking-tight">{tr(lang, "thesis")}</h1>
-        <p className="mt-3 max-w-3xl text-sm text-slate-400">{tr(lang, "hero_for")}</p>
+        <p className="mt-2 max-w-3xl text-sm text-slate-400">{tr(lang, "hero_for")}</p>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid border-y border-white/15 md:grid-cols-2 md:divide-x md:divide-white/15">
           <Stat badge="Pillar C" title={tr(lang, "stat1_t")} sub={tr(lang, "stat1_s")} value={php(totals.unspent)} />
           <Stat badge="Pillar A" title={tr(lang, "stat2_t")} sub={tr(lang, "stat2_s")} value={php(totals.missing)} />
         </div>
 
-        <p className="mt-6 text-sm text-slate-400">
-          {totals.byFlagCount.map((n, k) => (
-            <span key={k} className="mr-5 whitespace-nowrap"><strong className="tabular-nums text-white">{n}</strong> {flagLabels[k]}</span>
-          ))}
-          <span className="whitespace-nowrap text-amber-200"><strong className="tabular-nums">{totals.both_A_C}</strong> both lead flags</span>
-        </p>
-        <a href="#triage" className="mt-6 inline-block rounded-full bg-cyan-400 px-5 py-2 text-sm font-bold text-slate-950 hover:bg-cyan-300">
-          {tr(lang, "tri_title")} ↓
-        </a>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+          <p className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-sm text-slate-400">
+            {totals.byFlagCount.map((n, k) => (
+              <span key={k} className="whitespace-nowrap"><strong className="mr-1 text-lg font-semibold tabular-nums text-white">{n}</strong>{flagLabels[k]}</span>
+            ))}
+            <span className="whitespace-nowrap text-amber-200"><strong className="mr-1 text-lg font-semibold tabular-nums">{totals.both_A_C}</strong>both lead flags</span>
+          </p>
+          <a href="#triage" className="inline-block rounded-full bg-cyan-400 px-7 py-3 text-base font-bold text-slate-950 shadow-lg shadow-cyan-400/20 hover:bg-cyan-300">
+            {tr(lang, "tri_title")} ↓
+          </a>
+        </div>
       </div>
     </header>
   );
@@ -54,10 +56,10 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
 
 function Stat({ title, value }: { badge: string; title: string; sub: string; value: string }) {
   return (
-    <div className="border-l border-white/15 pl-5">
-      <p className="text-sm text-slate-300">{title}</p>
-      <p className="mt-1 text-5xl font-extrabold tabular-nums text-white">{value}</p>
-      <p className="mt-1 text-[11px] text-slate-500" title="ICARE 2026 official dataset (BLGF LDRRMF; BetterGov.PH DPWH). Sum over 73 scored provinces.">Source: ICARE 2026 dataset · 73 provinces</p>
+    <div className="py-7 md:px-8 md:first:pl-0 md:last:pr-0">
+      <p className="text-sm font-medium text-slate-300">{title}</p>
+      <p className="mt-2 text-6xl font-extrabold leading-none tracking-tight tabular-nums text-white">{value}</p>
+      <p className="mt-3 text-[11px] text-slate-500" title="ICARE 2026 official dataset (BLGF LDRRMF; BetterGov.PH DPWH). Sum over 73 scored provinces.">Source: ICARE 2026 dataset · 73 provinces</p>
     </div>
   );
 }
