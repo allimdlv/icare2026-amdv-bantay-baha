@@ -6,8 +6,8 @@ The dashboard needs only Node.js 20 or newer (tested on Node 22) and works with 
 
 ```powershell
 node -v                      # should print v20 or higher
-git clone https://github.com/allimdlv/icare2026-amdv-bantay-baha.git
-cd icare2026-amdv-bantay-baha
+git clone https://github.com/allimdlv/icare2026-amdv-parola.git
+cd icare2026-amdv-parola
 npm install                  # needs internet ONCE
 npm run build
 npm run start                # then open http://localhost:3000

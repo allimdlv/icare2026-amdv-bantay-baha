@@ -1,4 +1,4 @@
-# Bantay-Baha feature tour (screenshots of the current build)
+# Parola feature tour (screenshots of the current build)
 
 01 Hero (English): thesis, the two headline numbers, flag distribution, "not a finding of wrongdoing" notice.
 02 Hero (Filipino): the same page with the FIL toggle on.

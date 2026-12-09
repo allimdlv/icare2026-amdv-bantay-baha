@@ -6,7 +6,7 @@
 
 > *Parola* is the Filipino word for lighthouse. A lighthouse does not steer the ship; it shows where to look, and the captain decides. This tool does the same for flood-control money: it does not decide anything, it shows reviewers where to look first, and a person decides. The state cannot be held accountable for money it does not spend, or for projects it does not record.
 >
-> *Formerly Bantay-Baha, the name used for the Stage 1 submission and video. The repository address keeps the original name because it is the submitted URL.*
+> *Formerly Bantay-Baha, the name used for the Stage 1 submission and video. The repository was renamed to icare2026-amdv-parola; the old address redirects.*
 
 **ICARE 2026 Policy Hackathon, Professional Track.** Theme: *Debugging the Bureaucracy: Decision Support Systems for Enhancing Public Sector Accountability.*
 
@@ -399,8 +399,8 @@ Commands are for **Windows PowerShell**. Requirements: Node.js 20 or newer (LTS 
 
 ```powershell
 node -v                      # should print v20 or higher
-git clone https://github.com/allimdlv/icare2026-amdv-bantay-baha.git
-cd icare2026-amdv-bantay-baha
+git clone https://github.com/allimdlv/icare2026-amdv-parola.git
+cd icare2026-amdv-parola
 npm install                  # needs internet ONCE
 npm run build
 npm run start                # then open http://localhost:3000
