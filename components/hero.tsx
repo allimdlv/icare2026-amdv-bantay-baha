@@ -1,4 +1,5 @@
 "use client";
+import { ParolaLockup } from "@/components/brand";
 
 import { php } from "@/lib/utils";
 import { tr, type Lang } from "@/lib/i18n";
@@ -11,9 +12,7 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(34,211,238,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(251,191,36,0.12),transparent_50%)]" />
       <nav className="sticky top-0 z-20 border-b border-white/10 bg-slate-950/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 text-sm">
-          <span className="flex items-center gap-2 font-bold tracking-tight">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-cyan-400" /> Bantay-Baha
-          </span>
+          <ParolaLockup />
           <div className="flex items-center gap-5 text-slate-300">
             <a href="#triage" className="hover:text-white">{tr(lang, "nav_review")}</a>
             <a href="#map" className="hover:text-white">{tr(lang, "nav_map")}</a>
@@ -33,7 +32,7 @@ export function Hero({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void
       <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-8">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-300">ICARE 2026 Policy Hackathon · Decision-support prototype</p>
         <h1 className="mt-3 max-w-4xl text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
-          Bantay-Baha
+          Parola
           <span className="block text-xl font-semibold text-slate-300 md:text-2xl">{tr(lang, "tagline")}</span>
         </h1>
         <p className="mt-3 max-w-3xl text-base text-slate-200">{tr(lang, "thesis")}</p>

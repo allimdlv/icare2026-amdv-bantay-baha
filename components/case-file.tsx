@@ -84,7 +84,7 @@ function CaseFileDialog({ p, onClose }: { p: Province; onClose: () => void }) {
         <article id="case-sheet" className="bg-white p-8 text-[12px] leading-snug text-black shadow-xl print:p-0 print:shadow-none">
           <header className="flex items-start justify-between gap-4 border-b-2 border-black pb-2">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-widest">Bantay-Baha · Review case file</p>
+              <p className="text-[10px] font-semibold uppercase tracking-widest">Parola · Review case file</p>
               <h2 id="cf-title" className="mt-1 text-2xl font-semibold">{titleCase(p.province)}</h2>
               <p className="mt-0.5 text-[11px]">{f.count} of 3 review-priority indicators fired · {num(p.n_lgu)} LGUs in the LDRRMF data</p>
             </div>

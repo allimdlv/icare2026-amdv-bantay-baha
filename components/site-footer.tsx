@@ -1,4 +1,5 @@
 "use client";
+import { ParolaMark } from "@/components/brand";
 
 import type { Lang } from "@/lib/i18n";
 import { totals } from "@/lib/data";
@@ -31,7 +32,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-white">
-            <span className="inline-block h-3 w-3 rounded-full bg-cyan-400" /> Bantay-Baha
+            <ParolaMark /> Parola
           </p>
           <p className="mt-2 text-base text-slate-200">{t("desc")}</p>
           <p className="mt-1 text-xs text-slate-400">{t("proto")}</p>
