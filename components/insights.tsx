@@ -85,14 +85,13 @@ function Hist({ title, values, cut, dir, max }: { title: string; values: number[
           return (
             <g key={i}>
               <rect x={L + i * bw + 1} y={H - B - h} width={bw - 2} height={h} fill={flagged ? "#f59e0b" : mixed ? "#fcd34d" : "#cbd5e1"} />
-              <text x={L + i * bw + bw / 2} y={H - B - h - 3} textAnchor="middle" fontSize="10" fill="#334155">{c}</text>
-              <text x={L + i * bw + bw / 2} y={H - B + 13} textAnchor="middle" fontSize="9" fill="#64748b">{Math.round(lo * 100)}</text>
+              <text x={L + i * bw + bw / 2} y={H - B - h - 3} textAnchor="middle" fontSize="10" fill="#334155" stroke="#f8fafc" strokeWidth="3" paintOrder="stroke">{c}</text>
+              <text x={L + i * bw} y={H - B + 13} textAnchor="middle" fontSize="9" fill="#64748b">{Math.round(lo * 100)}%</text>
             </g>
           );
         })}
         <line x1={L + (cut / max) * (bins * bw)} x2={L + (cut / max) * (bins * bw)} y1={T} y2={H - B} stroke="#0f172a" strokeDasharray="4 3" />
-        <text x={W / 2} y={H - 4} textAnchor="middle" fontSize="10" fill="#334155">% (10-point bins) · dashed line = cutoff {pct(cut, 2)}</text>
-        <text x={4} y={T + 8} fontSize="10" fill="#64748b">n</text>
+        <text x={W / 2} y={H - 4} textAnchor="middle" fontSize="10" fill="#334155">Number on bar = provinces · dashed line = cutoff {pct(cut, 2)}</text>
       </svg>
     </div>
   );
