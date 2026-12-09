@@ -2,24 +2,25 @@
 
 import { useMemo } from "react";
 import { cn, pct, titleCase } from "@/lib/utils";
+import { More } from "@/components/ui/more";
 import { evalFlags, ldrrmfByYear, provinces, registryCoverage, rules } from "@/lib/data";
 
 // Insights view: three descriptive charts over the same 73 scored provinces. Nothing here ranks or scores a province.
-const SRC = "Source: ICARE 2026 official dataset (BLGF LDRRMF; DPWH contracts and flood-control registry via BetterGov.PH). 73 scored provinces.";
+const SRC = "Source: ICARE 2026 dataset · 73 provinces";
 const tC = rules.flag_C_unspent.threshold;
 const tA = rules.flag_A_registry.threshold;
 
-function Fig({ n, title, takeaway, children, note }: { n: number; title: string; takeaway: string; children: React.ReactNode; note?: string }) {
+function Fig({ n, title, line, children, note }: { n: number; title: string; line: string; children: React.ReactNode; note: string }) {
   return (
-    <figure className="border-t-2 border-slate-900 pt-3">
+    <figure className="border-t border-slate-300 pt-3">
       <figcaption>
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Figure {n}</p>
-        <h3 className="mt-0.5 text-xl font-bold text-slate-900">{title}</h3>
-        <p className="mt-1 max-w-3xl text-sm text-slate-700">{takeaway}</p>
+        <h3 className="mt-0.5 text-lg font-bold text-slate-900">{title}</h3>
+        <p className="mt-0.5 text-sm text-slate-600">{line}</p>
       </figcaption>
       <div className="mt-4">{children}</div>
-      {note && <p className="mt-2 max-w-4xl text-xs text-slate-600">{note}</p>}
-      <p className="mt-1 text-[11px] text-slate-500">{SRC}</p>
+      <p className="mt-2 text-[11px] text-slate-500">{SRC}</p>
+      <More label="About this chart" className="mt-1"><p className="max-w-3xl text-xs text-slate-600">{note}</p></More>
     </figure>
   );
 }
@@ -54,8 +55,8 @@ function Scatter() {
         <text x={(L + W - R) / 2} y={H - 8} textAnchor="middle" fontSize="12" fill="#334155">LDRRMF spend rate, FY2021-25 (reported spent ÷ appropriated)</text>
         <text transform={`translate(14 ${(T + H - B) / 2}) rotate(-90)`} textAnchor="middle" fontSize="12" fill="#334155">Registry gap, FY2022-24</text>
       </svg>
-      <p className="mt-2 text-xs text-slate-700">
-        <span className="mr-1 inline-block h-2.5 w-2.5 bg-amber-500 align-middle" />Both lead flags ({both.length}): {bothSorted.map((q) => titleCase(q.p.province)).join(", ")}. Shaded corner = both thresholds crossed. Spend rate only: {pts.filter((q) => q.f.c && !q.f.a).length}. Registry gap only: {pts.filter((q) => q.f.a && !q.f.c).length}. Neither: {pts.filter((q) => !q.f.a && !q.f.c).length}.
+      <p className="mt-2 text-xs text-slate-700" title={bothSorted.map((q) => titleCase(q.p.province)).join(", ")}>
+        <span className="mr-1 inline-block h-2.5 w-2.5 bg-amber-500 align-middle" />Both flags: {both.length} provinces
       </p>
     </>
   );
@@ -116,30 +117,27 @@ export function Insights() {
   const nat = ldrrmfByYear.map((y) => ({ fy: y.fy, v: y.spent_php / y.approp_php, inWin: y.fy >= 2021 && y.fy <= 2025 }));
   const cov = registryCoverage.map((r) => ({ fy: r.fiscal_year, v: r.coverage, inWin: r.fiscal_year >= 2022 && r.fiscal_year <= 2024 }));
   return (
-    <section id="insights" className="mx-auto max-w-7xl space-y-14 px-4 py-10">
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Insights</h2>
-        <p className="mt-1 text-sm text-slate-600">Three descriptive views of the same 73 provinces. No province is ranked or scored here.</p>
-      </div>
+    <section id="insights" className="mx-auto max-w-7xl space-y-10 px-4 py-10">
+      <h2 className="text-2xl font-bold tracking-tight text-slate-900">Insights</h2>
 
-      <Fig n={4} title="The two lead findings are independent" takeaway="Provinces that spend little are not the same provinces with large registry gaps. Only a few sit in the shaded corner, which is why Parola shows separate flags and no single score."
-        note="Each dot is one province. Hover a dot for its name and values. Cutoffs are the worst quarter of these 73 provinces, not legal standards.">
+      <Fig n={4} title="Two findings, mostly different provinces" line="Few provinces cross both cutoffs."
+        note="Each dot is one province; hover for its name and values. Both-flags provinces are listed on hover of the legend. Cutoffs are the worst quarter of these 73 provinces, not legal standards. Parola shows separate flags and no single score.">
         <Scatter />
       </Fig>
 
-      <Fig n={5} title="The cutoffs sit inside a continuous spread" takeaway="There is no natural break in the data. A flag means worst among comparable provinces, so about a quarter are flagged by construction."
-        note="Counts of provinces per 10-point band. Amber bands are wholly on the flagged side of the cutoff; the light-amber band contains the cutoff.">
+      <Fig n={5} title="Cutoffs sit inside a continuous spread" line="No natural break; about a quarter are flagged by construction."
+        note="Counts of provinces per 10-point band. Amber bands are wholly on the flagged side of the cutoff; light amber contains it. A flag means worst among comparable provinces.">
         <div className="grid gap-8 md:grid-cols-2">
           <Hist title="LDRRMF spend rate, FY2021-25" values={spend} cut={tC} dir="below" max={1} />
           <Hist title="Registry gap, FY2022-24" values={gap} cut={tA} dir="above" max={0.6} />
         </div>
       </Fig>
 
-      <Fig n={6} title="Why the windows differ: registry coverage lags in recent years" takeaway="National spend rate stays between about 40% and 65% across years, while registry coverage falls to 5% in FY2025, partly because the registry snapshot (4 Aug 2025) is older than the contracts file (29 Nov 2025)."
-        note="Spent means expenditure reported to BLGF, not obligations. FY2021 and FY2025 coverage are left out of the registry flag.">
+      <Fig n={6} title="Registry coverage drops in recent years" line="FY2025 coverage is 5%, so it is left out of the flag."
+        note="The registry snapshot (4 Aug 2025) is older than the contracts file (29 Nov 2025), which explains part of the FY2025 drop. Spent means expenditure reported to BLGF, not obligations. Amber bars mark the flag windows.">
         <div className="grid gap-8 md:grid-cols-2">
-          <YearBars title="National LDRRMF spend rate by fiscal year" rows={nat} valueLabel="Amber = flag window FY2021-25." hi="bg-amber-500" />
-          <YearBars title="Share of completed works found in the registry" rows={cov} valueLabel="Amber = flag window FY2022-24." hi="bg-sky-600" />
+          <YearBars title="National LDRRMF spend rate by fiscal year" rows={nat} valueLabel="" hi="bg-amber-500" />
+          <YearBars title="Share of completed works found in the registry" rows={cov} valueLabel="" hi="bg-sky-600" />
         </div>
       </Fig>
     </section>
