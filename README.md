@@ -465,7 +465,7 @@ Ethical-use statement: this project follows the hackathon's ethical-use rules. F
 
 # 9. Video Pitch Presentation Link
 
-**[ https://youtu.be/-xJCmiTeIAw ]**
+https://youtu.be/0Jgn1td-Ut4
 
 ---
 
