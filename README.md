@@ -1,8 +1,10 @@
 # 1. Project Title and Overview
 
-# Bantay-Baha: A Flood-Control Accountability and Readiness Monitor
+# Parola: A Flood-Control Accountability and Readiness Monitor
 
-> *Bantay-baha* means "keeping watch over flood-control money, not over floods." The state cannot be held accountable for money it does not spend, or for projects it does not record.
+> *Parola* is the Filipino word for lighthouse. A lighthouse does not steer the ship; it shows where to look, and the captain decides. This tool does the same for flood-control money: it does not decide anything, it shows reviewers where to look first, and a person decides. The state cannot be held accountable for money it does not spend, or for projects it does not record.
+>
+> *Formerly Bantay-Baha, the name used for the Stage 1 submission and video. The repository address keeps the original name because it is the submitted URL.*
 
 **ICARE 2026 Policy Hackathon, Professional Track.** Theme: *Debugging the Bureaucracy: Decision Support Systems for Enhancing Public Sector Accountability.*
 
@@ -20,7 +22,7 @@ npm run start                # then open http://localhost:3000
 
 Details, the offline notes and the optional data pipeline are in [section 7](#7-setup-and-installation-guide) and `docs/SETUP-WINDOWS.md`. The Policy Note is in [`policy_note/`](policy_note/POLICY_NOTE.md).
 
-Bantay-Baha is an offline decision support system (DSS) that triages 73 Philippine provinces on three published, auditable indicators about flood-related public money:
+Parola is an offline decision support system (DSS) that triages 73 Philippine provinces on three published, auditable indicators about flood-related public money:
 
 | Flag | Question it asks | Rule (worst quartile of the 73 scored provinces) |
 |---|---|---|
@@ -66,7 +68,7 @@ The thesis is deliberately narrow: **accountability starts with a complete publi
 
 ## 3.2 Who acts (target agencies and LGUs)
 
-| Body | Relevant mandate | What Bantay-Baha offers them |
+| Body | Relevant mandate | What Parola offers them |
 |---|---|---|
 | **Commission on Audit (COA)** | Constitutional audit mandate over all government funds (1987 Constitution, Art. IX-D); Government Auditing Code (PD 1445) | A ranked, rule-based list for risk-based audit sampling of LDRRMF balances and flood-control records |
 | **DILG** | General supervision over LGUs (Local Government Code, RA 7160); Seal of Good Local Governance (RA 11292); Full Disclosure Policy (FDP) portal | An LDRRMF utilization indicator for SGLG and FDP review |
@@ -80,11 +82,11 @@ The thesis is deliberately narrow: **accountability starts with a complete publi
 **The statutory hook: RA 10121 already set a five-year clock on unspent disaster money.**
 
 - **RA 10121, Sec. 21 (LDRRM Fund).** "Not less than five percent (5%) of the estimated revenue from regular sources shall be set aside as the LDRRMF." Of the amount appropriated, "thirty percent (30%) shall be allocated as Quick Response Fund (QRF)," a standby fund for relief and recovery. Unexpended LDRRMF accrues to a special trust fund that the LDRRM Council may use for DRRM activities for the next five years, and "any such amount still not fully utilized after five (5) years shall revert back to the general fund," where the local sanggunian may use it for other social services.
-- **What exists, and what we found no sign of.** LGUs already report on the fund. NDRRMC-DBM-DILG Joint Memorandum Circular (JMC) 2013-1 of 25 March 2013, which we read in full, requires in Sec. 7.1 a monthly and annual LDRRMF utilization report through the OCD regional office to the Regional DRRM Council, copied to DILG and DBM regional offices, JMC 2014-1 (NDRRMC-DILG-DBM-CSC, April 2014, also read in full) has the local DRRM office report LDRRMF utilization, through the LDRRMC and the local development council, to the local COA, copied to the OCD regional director and DILG (Sec. 7.1.10), and DILG's Full Disclosure Policy requires quarterly posting. What we found no sign of, in the data available to us, is a consolidated, comparable public series across LGUs showing which are running the five-year clock down; we have not verified whether OCD holds one. DBM's own Roadmap names the cause for local reports: no standardized coding structure across LGUs, which makes them hard to analyse (DBM, n.d., SFA 10). That is the gap Bantay-Baha fills. The tool does not ask for a new law. It treats "unspent" as a *readiness and reporting* question and not a violation, since carry-over is lawful.
+- **What exists, and what we found no sign of.** LGUs already report on the fund. NDRRMC-DBM-DILG Joint Memorandum Circular (JMC) 2013-1 of 25 March 2013, which we read in full, requires in Sec. 7.1 a monthly and annual LDRRMF utilization report through the OCD regional office to the Regional DRRM Council, copied to DILG and DBM regional offices, JMC 2014-1 (NDRRMC-DILG-DBM-CSC, April 2014, also read in full) has the local DRRM office report LDRRMF utilization, through the LDRRMC and the local development council, to the local COA, copied to the OCD regional director and DILG (Sec. 7.1.10), and DILG's Full Disclosure Policy requires quarterly posting. What we found no sign of, in the data available to us, is a consolidated, comparable public series across LGUs showing which are running the five-year clock down; we have not verified whether OCD holds one. DBM's own Roadmap names the cause for local reports: no standardized coding structure across LGUs, which makes them hard to analyse (DBM, n.d., SFA 10). That is the gap Parola fills. The tool does not ask for a new law. It treats "unspent" as a *readiness and reporting* question and not a violation, since carry-over is lawful.
 - **JMC 2013-1 (read in full).** Sec. 4: the 5% set-aside and the 30% QRF and 70% split. Sec. 6.3: the QRF is released and used only on a sanggunian resolution declaring a state of calamity, or a Presidential declaration on NDRRMC recommendation. Sec. 6.4: unexpended LDRRMF accrues to a special trust fund for the next five years. Sec. 6.5: unexpended balances may be used for new items on a revised Annual Investment Program approved by the sanggunian and the local chief executive. Sec. 5.1.7: constructing dams or embankments that reduce flood risk is an eligible use. Sec. 7.1: the reporting above. Sec. 8.0: later issuances on LDRRMF utilization are to refer to this JMC. We found it still cited as current in DBM Local Budget Circular No. 130 (2020) and found no amendment, but we have not checked exhaustively. **RA 10121 Sec. 6(i)** (text checked) gives the NDRRMC the power to monitor and provide guidelines and procedures on LDRRMF releases, utilization, accounting and auditing.
 - **Mandanas-Garcia ruling (G.R. Nos. 199802 and 208488, 2018) and Executive Order No. 138 (2021):** from FY2022, LGU shares were computed on all national taxes and renamed the National Tax Allotment (NTA), replacing the Internal Revenue Allotment (IRA). LGU revenue jumped, which raises both the 5% LDRRMF base and the capacity burden of spending it. The data has a structural break at 2022, so we analyze FY2021-25 as a window and do not compare across the break without caution.
 - **COA's audit and disclosure mandate** gives it authority to examine LDRRMF special-trust-fund balances, including how long they have been held, and project records in its annual audit of each LGU and of DPWH.
-- **DBM COMPASS (observed December 2026) and Executive Order No. 126 (2026), as reported by DBM.** COMPASS (https://compass.gov.ph), launched in June 2026, is DBM's public budget portal. As observed in December 2026 it shows the national money trail (appropriations, allotments, obligations, disbursements) and, in its Local Governments section, the transfers each LGU receives (National Tax Allotment down to barangay level, Local Government Support Fund releases, special shares), and it documents a REST API. As presented there, it does not show what an LGU then spent, LDRRMF execution, or flood-control works, and none of its 25 documented endpoints names them. That is the layer Bantay-Baha occupies. Separately, DBM reports that EO 126 institutionalizes COMPASS, extends it to project implementation and procurement information, requires national agencies to submit data and only encourages LGUs to participate, with DILG on the COMPASS Council, which DBM reports will issue implementing guidelines within 60 days of the order taking effect (14 October 2026). We have not read the order's official text or any guidelines, and we have not tested Bantay-Baha on COMPASS data. The portal will keep changing, so these observations are dated. See R7 below.
+- **DBM COMPASS (observed December 2026) and Executive Order No. 126 (2026), as reported by DBM.** COMPASS (https://compass.gov.ph), launched in June 2026, is DBM's public budget portal. As observed in December 2026 it shows the national money trail (appropriations, allotments, obligations, disbursements) and, in its Local Governments section, the transfers each LGU receives (National Tax Allotment down to barangay level, Local Government Support Fund releases, special shares), and it documents a REST API. As presented there, it does not show what an LGU then spent, LDRRMF execution, or flood-control works, and none of its 25 documented endpoints names them. That is the layer Parola occupies. Separately, DBM reports that EO 126 institutionalizes COMPASS, extends it to project implementation and procurement information, requires national agencies to submit data and only encourages LGUs to participate, with DILG on the COMPASS Council, which DBM reports will issue implementing guidelines within 60 days of the order taking effect (14 October 2026). We have not read the order's official text or any guidelines, and we have not tested Parola on COMPASS data. The portal will keep changing, so these observations are dated. See R7 below.
 - **Republic Act No. 12009 (New Government Procurement Act, 2024)** and its implementing rules strengthen procurement transparency and monitoring obligations, which gives DPWH and the procurement policy body a basis for registry completeness and concentration monitoring.
 
 ## 3.4 Policy recommendations at a glance
@@ -101,7 +103,7 @@ Full reasoning, with evidence, is in section 6.3. Each of these uses an existing
 
 ## 3.5 Relation to existing public portals
 
-The DPWH Transparency Portal, BetterGov.ph's Flood Watch and flood-control dashboard, and the citizen-reporting tool Bisto Proyekto already let people browse flood-control projects (observed 9 December 2026). Bantay-Baha does not replace them and does not compete on the map, where Flood Watch has real basemaps, terrain and a hazard layer that we do not. It adds a province-level review-priority layer on two questions those portals, as publicly presented, do not address: whether appropriated disaster funds were spent, and whether works recorded as awarded and completed appear in the public registry.
+The DPWH Transparency Portal, BetterGov.ph's Flood Watch and flood-control dashboard, and the citizen-reporting tool Bisto Proyekto already let people browse flood-control projects (observed 9 December 2026). Parola does not replace them and does not compete on the map, where Flood Watch has real basemaps, terrain and a hazard layer that we do not. It adds a province-level review-priority layer on two questions those portals, as publicly presented, do not address: whether appropriated disaster funds were spent, and whether works recorded as awarded and completed appear in the public registry.
 
 **Why the counts differ.** The map's 20,577 are DPWH flood-control contracts in the ICARE contracts file for FY2021-25 with an awarded status and valid coordinates (35,966 flood-control contracts in all years, 21,646 in FY2021-25, 20,618 once not-yet-awarded contracts are dropped, 20,577 with valid coordinates). The registry file has 9,855 rows, from a 4 August 2025 snapshot. By count, the registry holds 9,654 of the 21,646 FY2021-25 contracts (44.6%) and 9,651 of the 13,949 completed ones (69.2%). Neither figure is wrong; comparing the two is the registry-gap check, measured by contract value for FY2022-24 only.
 
@@ -345,7 +347,7 @@ Statutes and constitutional provisions are cited as the legal basis. Where a spe
 **R7. Put LGU execution on the COMPASS agenda (DBM and DILG, through the COMPASS Council).**
 - *Action:* Ask the Council, when it prepares its implementing guidelines, to consider LDRRMF execution (appropriation, obligation, expenditure, unexpended balance and its age) and reconciliation of completed works against the public registry as standard disclosure fields. Ask DILG to consider COMPASS disclosure within the Seal of Good Local Governance, which DBM reports it may do.
 - *Authority:* EO 126 as reported by DBM (official text not reviewed), with the Council's pending guidelines as the vehicle. This is a proposal, and the guidelines may already say something different.
-- *Why:* as observed in December 2026, COMPASS follows money to the LGU (transfers) but not what the LGU does with it. Bantay-Baha asks that next question, and is a prototype of an oversight layer that could run on COMPASS-style data, not a competitor to it.
+- *Why:* as observed in December 2026, COMPASS follows money to the LGU (transfers) but not what the LGU does with it. Parola asks that next question, and is a prototype of an oversight layer that could run on COMPASS-style data, not a competitor to it.
 
 ## 6.4 Feasibility and risks
 
@@ -363,7 +365,7 @@ Each step uses an existing mandate and produces a public output. The pilot is vo
 
 | Phase | Step | Owner | Output and success measure |
 |---|---|---|---|
-| Months 0-3 | Publish the rule file and data dictionary; brief COA, DILG, DBM, DPWH and NDRRMC; agree on the review workflow; convene the NDRRMC Technical Working Group and draft the amendment to JMC 2013-1 Sec. 7 (R1); put R7 to the COMPASS Council | Bantay-Baha author with agency focal points and DILG | Rules adopted for the pilot; a named reviewer in each agency |
+| Months 0-3 | Publish the rule file and data dictionary; brief COA, DILG, DBM, DPWH and NDRRMC; agree on the review workflow; convene the NDRRMC Technical Working Group and draft the amendment to JMC 2013-1 Sec. 7 (R1); put R7 to the COMPASS Council | Parola author with agency focal points and DILG | Rules adopted for the pilot; a named reviewer in each agency |
 | Months 3-6 | Pilot in 5 to 10 volunteer provinces, mixing flagged and unflagged; reviewers verify flags against source records | DILG regional offices, COA audit teams, provincial boards | Share of flags confirmed, explained (lag, carry-over) or corrected; false-positive rate published |
 | Months 6-9 | Issue the R1 amendment to JMC 2013-1 Sec. 7; DPWH starts the R4 reconciliation and publishes the first report | DBM, DILG, BLGF; DPWH | Trust-fund balance and age fields in reports; first public reconciliation |
 | Months 9-12 | Add the LDRRMF indicator to the next Seal of Good Local Governance cycle (R2); COA uses the rules in audit planning (R3) | DILG; COA | Indicator in the assessment; audit sample drawn using published rules |
@@ -373,15 +375,15 @@ Each step uses an existing mandate and produces a public output. The pilot is vo
 
 ## 6.7 COMPASS integration design (a roadmap item, not work done)
 
-The table shows which COMPASS module could feed each Bantay-Baha input. **We have not used the COMPASS API or run anything on COMPASS data.** The strongest fit is identity: our province matching relies on a crosswalk of about ten manual rows because the files we join are linked by normalized names, whereas COMPASS's National Tax Allotment data is documented as carrying PSGC codes down to barangay level, which would make the join exact.
+The table shows which COMPASS module could feed each Parola input. **We have not used the COMPASS API or run anything on COMPASS data.** The strongest fit is identity: our province matching relies on a crosswalk of about ten manual rows because the files we join are linked by normalized names, whereas COMPASS's National Tax Allotment data is documented as carrying PSGC codes down to barangay level, which would make the join exact.
 
-| Bantay-Baha input | Source used now | COMPASS module (observed December 2026) | Status |
+| Parola input | Source used now | COMPASS module (observed December 2026) | Status |
 |---|---|---|---|
 | Province and LGU identity | Name matching with a crosswalk of about 10 rows | National Tax Allotment data with PSGC codes | Exists today; would replace name matching; untested |
 | LGU revenue base for the 5% floor check | BLGF Statement of Receipts and Expenditures | National Tax Allotment and Local Government Support Fund transfers | Exists today, but covers transfers only, so partial |
 | LDRRMF and QRF appropriation, obligation, expenditure, unexpended balance and its age | BLGF LDRRMF panel (no obligation or balance age) | None of the 25 documented endpoints names it | Requested (R1, R7) |
 | Completed flood-control works and registry completeness | DPWH contracts file and public registry (BetterGov.PH) | None named; DBM reports EO 126 points to project and completion data for national agencies | Requested (R4, R7) |
-| Province flags and audit trail | Bantay-Baha published rules | Not a COMPASS function; an analytical layer reading the documented API (key required) | Design only; not built or tested |
+| Province flags and audit trail | Parola published rules | Not a COMPASS function; an analytical layer reading the documented API (key required) | Design only; not built or tested |
 
 Status reflects the COMPASS portal and API documentation as observed in December 2026, and may change. "Requested" rows are what we ask the COMPASS Council to consider; as far as we could see, nothing in them exists today.
 
@@ -461,4 +463,4 @@ Ethical-use statement: this project follows the hackathon's ethical-use rules. F
 
 ---
 
-*Disclaimer: Bantay-Baha provides review priorities for public-sector oversight. It does not allege or imply corruption, fraud or wrongdoing by any person, office, contractor or LGU.*
+*Disclaimer: Parola provides review priorities for public-sector oversight. It does not allege or imply corruption, fraud or wrongdoing by any person, office, contractor or LGU.*
