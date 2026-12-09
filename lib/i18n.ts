@@ -1,6 +1,31 @@
 export type Lang = "en" | "fil";
 
 const dict = {
+  hero_for: {
+    en: "Built for COA, DILG and DPWH reviewers deciding where to look first. A person decides; the tool only points.",
+    fil: "Para sa mga tagasuri ng COA, DILG at DPWH na nagpapasya kung saan unang titingin. Tao ang nagpapasya; nagtuturo lamang ang tool.",
+  },
+  nav_review: { en: "Review list", fil: "Listahan ng susuriin" },
+  tri_for: { en: "For COA, DILG and DPWH reviewers deciding where to look first", fil: "Para sa mga tagasuri ng COA, DILG at DPWH na nagpapasya kung saan unang titingin" },
+  tri_title: { en: "Provinces to review first", fil: "Mga lalawigang dapat unang suriin" },
+  tri_sub: {
+    en: "Two findings drive this list: disaster money (LDRRMF) reported as unspent, and completed works missing from the public registry. A person reviews every case. The tool only points.",
+    fil: "Dalawang natuklasan ang batayan ng listahan: pondong pang-sakuna (LDRRMF) na iniulat na hindi nagastos, at mga natapos na gawain na wala sa pampublikong rehistro. Isang tao ang susuri sa bawat kaso. Nagtuturo lamang ang tool.",
+  },
+  tri_g1: { en: "Both lead findings", fil: "Parehong pangunahing natuklasan" },
+  tri_g2: { en: "One lead finding plus contractor concentration", fil: "Isang pangunahing natuklasan at konsentrasyon ng kontratista" },
+  tri_c: { en: "Spend rate", fil: "Rate ng paggasta" },
+  tri_a: { en: "Registry gap", fil: "Registry gap" },
+  tri_b: { en: "concentration", fil: "konsentrasyon" },
+  tri_audit: { en: "Audit trail", fil: "Audit trail" },
+  tri_note: {
+    en: "Alphabetical within each group, not ranked. Thresholds are the worst quartile, so about a quarter of provinces are flagged by construction. All 73 provinces:",
+    fil: "Ayon sa alpabeto sa loob ng bawat grupo, hindi nirarangkada. Ang mga threshold ay ang pinakamasamang quartile, kaya halos isang-kapat ng mga lalawigan ay naka-flag ayon sa disenyo. Lahat ng 73 lalawigan:",
+  },
+  map_def: {
+    en: "Map definition: 20,577 DPWH flood-control contracts (awarded status, FY2021-25, valid coordinates) from the ICARE 2026 dataset. The public flood-control registry lists 9,855 records from an earlier snapshot (4 Aug 2025). Comparing the two is the registry-gap check, not a dispute over the count.",
+    fil: "Kahulugan ng mapa: 20,577 kontrata ng DPWH sa flood control (iginawad, FY2021-25, may wastong coordinates) mula sa ICARE 2026 dataset. Ang pampublikong rehistro ng flood-control ay may 9,855 talaan mula sa naunang snapshot (4 Ago 2025). Ang paghahambing ng dalawa ang registry-gap check, hindi pagtatalo sa bilang.",
+  },
   nav_map: { en: "Map", fil: "Mapa" },
   nav_prov: { en: "Provinces", fil: "Mga Lalawigan" },
   nav_read: { en: "How to read this", fil: "Paano basahin" },

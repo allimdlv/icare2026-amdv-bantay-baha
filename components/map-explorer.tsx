@@ -262,6 +262,7 @@ export function MapExplorer({
           <h2 className="text-xl font-bold tracking-tight">{tr(lang, "fig_map")}: {tr(lang, "map_title")}</h2>
           <p className="mt-1 max-w-4xl text-sm text-slate-400">{tr(lang, "map_sub")}</p>
           <p className="mt-1.5 max-w-5xl text-[11px] leading-snug text-cyan-200/70">{tr(lang, "src_map")}</p>
+          <p className="mt-0.5 max-w-5xl text-[11px] leading-snug text-slate-300">{tr(lang, "map_def")}</p>
           <p className="mt-0.5 max-w-5xl text-[11px] leading-snug text-slate-500">{tr(lang, "vintage")}</p>
         </div>
 
