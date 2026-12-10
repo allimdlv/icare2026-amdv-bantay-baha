@@ -72,7 +72,7 @@ The thesis is deliberately narrow: **accountability starts with a complete publi
 
 | Body | Relevant mandate | What Parola offers them |
 |---|---|---|
-| **Commission on Audit (COA)** | Constitutional audit mandate over all government funds (1987 Constitution, Art. IX-D); Government Auditing Code (PD 1445) | A ranked, rule-based list for risk-based audit sampling of LDRRMF balances and flood-control records |
+| **Commission on Audit (COA)** | Constitutional audit mandate over all government funds (1987 Constitution, Art. IX-D); Government Auditing Code (PD 1445) | A rule-based, published list for risk-based audit sampling of LDRRMF balances and flood-control records |
 | **DILG** | General supervision over LGUs (Local Government Code, RA 7160); Seal of Good Local Governance (RA 11292); Full Disclosure Policy (FDP) portal | An LDRRMF utilization indicator for SGLG and FDP review |
 | **DBM and BLGF** | Local budget circulars; LGU Statements of Receipts and Expenditures (SRE) | Reporting-format changes so that LDRRMF execution is comparable across LGUs and years |
 | **NDRRMC and OCD** | RA 10121 implementation; LDRRMF utilization guidelines | A view of where appropriated preparedness funds are not reported as spent |
